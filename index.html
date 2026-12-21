@@ -84,6 +84,49 @@
   #passwordStatus.error { color:var(--error); }
   #passwordStatus.ok { color:var(--ok); }
 
+  /* --- Configuración: public storefront theme --- */
+  .tema-card {
+    margin-top:24px; padding-top:18px; border-top:1px solid var(--line);
+  }
+  .tema-card h2 { margin-top:0; }
+  .tema-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;
+  }
+  .tema-opcion {
+    display:flex; flex-direction:column; align-items:stretch; gap:8px;
+    width:100%; text-align:left; background:#fff; color:var(--ink);
+    border:1.5px solid var(--line); border-radius:10px; padding:12px;
+    font-weight:500; cursor:pointer;
+  }
+  .tema-opcion:hover { border-color:var(--wine); }
+  .tema-opcion.activa { border-color:var(--wine); box-shadow:0 0 0 1px var(--wine); }
+  .tema-opcion:disabled { opacity:.7; cursor:default; }
+  .tema-opcion-top {
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+  }
+  .tema-nombre { font-size:14px; font-weight:600; }
+  .tema-desc { font-size:12px; color:#6B5E5A; line-height:1.35; }
+  .tema-swatches { display:flex; gap:6px; }
+  .tema-swatch {
+    width:18px; height:18px; border-radius:50%; border:1px solid rgba(42,33,31,.12);
+    flex-shrink:0;
+  }
+  .tema-badge {
+    display:none; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;
+    background:#F3E6E3; color:var(--wine);
+  }
+  .tema-opcion.activa .tema-badge { display:inline-block; }
+  .tema-tienda-link {
+    display:inline-block; margin-top:12px; font-size:13px; font-weight:500;
+    color:var(--wine); text-underline-offset:3px;
+  }
+  #temaStatus { margin-top:10px; font-size:13px; min-height:18px; }
+  #temaStatus.error { color:var(--error); }
+  #temaStatus.ok { color:var(--ok); }
+  @media (max-width:760px) {
+    .tema-grid { grid-template-columns:1fr; }
+  }
+
   /* --- Panel --- */
   #panelView { display:none; }
   .btn-ghost { background:transparent; color:var(--wine); border:1.5px solid var(--wine); padding:8px 12px; font-size:13px; }
@@ -487,6 +530,63 @@
       <input type="number" step="0.01" id="cfgMargenGranMayor" />
       <button type="button" class="btn-confirm" id="guardarMargenesBtn" style="margin-top:12px;">Guardar márgenes</button>
       <p id="margenesStatus"></p>
+
+      <div class="tema-card" id="temaTiendaCard">
+        <h2>Tema de la tienda pública</h2>
+        <p class="sub" style="margin:0 0 4px;">Elige el tema que verán los clientes. El cambio se guarda al instante.</p>
+        <div class="tema-grid" id="temaGrid" role="list">
+          <button type="button" class="tema-opcion" data-tema="azul" role="listitem">
+            <span class="tema-opcion-top">
+              <span class="tema-nombre">Azul marca</span>
+              <span class="tema-badge">Activo</span>
+            </span>
+            <span class="tema-swatches" aria-hidden="true">
+              <span class="tema-swatch" style="background:#1660E0;"></span>
+              <span class="tema-swatch" style="background:#F3F7FE;"></span>
+              <span class="tema-swatch" style="background:#021880;"></span>
+            </span>
+            <span class="tema-desc">Colores originales de Anew Canvas (azul y crema).</span>
+          </button>
+          <button type="button" class="tema-opcion" data-tema="navidad" role="listitem">
+            <span class="tema-opcion-top">
+              <span class="tema-nombre">Navidad</span>
+              <span class="tema-badge">Activo</span>
+            </span>
+            <span class="tema-swatches" aria-hidden="true">
+              <span class="tema-swatch" style="background:#7A2E3A;"></span>
+              <span class="tema-swatch" style="background:#1F6B45;"></span>
+              <span class="tema-swatch" style="background:#C9A768;"></span>
+            </span>
+            <span class="tema-desc">Rojo vino, verde navideño y dorado.</span>
+          </button>
+          <button type="button" class="tema-opcion" data-tema="halloween" role="listitem">
+            <span class="tema-opcion-top">
+              <span class="tema-nombre">Halloween</span>
+              <span class="tema-badge">Activo</span>
+            </span>
+            <span class="tema-swatches" aria-hidden="true">
+              <span class="tema-swatch" style="background:#1A1A1A;"></span>
+              <span class="tema-swatch" style="background:#E07A1F;"></span>
+              <span class="tema-swatch" style="background:#6B3FA0;"></span>
+            </span>
+            <span class="tema-desc">Negro, naranja y acento morado.</span>
+          </button>
+          <button type="button" class="tema-opcion" data-tema="morado" role="listitem">
+            <span class="tema-opcion-top">
+              <span class="tema-nombre">Morado</span>
+              <span class="tema-badge">Activo</span>
+            </span>
+            <span class="tema-swatches" aria-hidden="true">
+              <span class="tema-swatch" style="background:#6B3FA0;"></span>
+              <span class="tema-swatch" style="background:#C9B6E4;"></span>
+              <span class="tema-swatch" style="background:#F6F0FB;"></span>
+            </span>
+            <span class="tema-desc">Morado y lila.</span>
+          </button>
+        </div>
+        <a class="tema-tienda-link" href="https://canvasanew-droid.github.io/Tienda-publica/" target="_blank" rel="noopener noreferrer">Abrir la tienda pública</a>
+        <p id="temaStatus"></p>
+      </div>
 
       <form class="password-card" id="changePasswordForm" novalidate>
         <h2>Cambiar contraseña</h2>
@@ -1773,7 +1873,89 @@
     } catch (err) {
       tasaActualTexto.textContent = 'Error cargando: ' + err.message;
     }
+
+    await cargarTemaTienda();
   }
+
+  // --- Public storefront theme (config_tienda, single row id = 1) ---
+  const TEMAS_TIENDA = ['azul', 'navidad', 'halloween', 'morado'];
+  const temaStatusEl = document.getElementById('temaStatus');
+  let temaTiendaActual = null;
+  let temaTiendaGuardando = false;
+
+  function showTemaStatus(msg, type) {
+    temaStatusEl.textContent = msg;
+    temaStatusEl.className = type || '';
+  }
+
+  function marcarTemaActivo(tema) {
+    temaTiendaActual = tema;
+    document.querySelectorAll('.tema-opcion').forEach(function (btn) {
+      const activo = btn.dataset.tema === tema;
+      btn.classList.toggle('activa', activo);
+      btn.setAttribute('aria-pressed', activo ? 'true' : 'false');
+    });
+  }
+
+  function setTemaBotonesDisabled(disabled) {
+    document.querySelectorAll('.tema-opcion').forEach(function (btn) {
+      btn.disabled = disabled;
+    });
+  }
+
+  async function cargarTemaTienda() {
+    showTemaStatus('Cargando el tema...', '');
+    try {
+      const { data, error } = await supabaseClient
+        .from('config_tienda')
+        .select('tema')
+        .eq('id', 1)
+        .single();
+      if (error) throw error;
+      if (!data || TEMAS_TIENDA.indexOf(data.tema) === -1) {
+        throw new Error('El tema guardado no es válido.');
+      }
+      marcarTemaActivo(data.tema);
+      showTemaStatus('', '');
+    } catch (err) {
+      showTemaStatus('Error cargando el tema: ' + err.message, 'error');
+    }
+  }
+
+  async function guardarTemaTienda(tema) {
+    if (TEMAS_TIENDA.indexOf(tema) === -1 || temaTiendaGuardando) return;
+    if (tema === temaTiendaActual) return;
+
+    temaTiendaGuardando = true;
+    setTemaBotonesDisabled(true);
+    showTemaStatus('Guardando el tema...', '');
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('config_tienda')
+        .update({ tema: tema, updated_at: new Date().toISOString() })
+        .eq('id', 1)
+        .select('tema')
+        .single();
+      if (error) throw error;
+      if (!data || data.tema !== tema) {
+        throw new Error('No se pudo confirmar el tema guardado.');
+      }
+      marcarTemaActivo(tema);
+      showTemaStatus('Tema guardado. Ábrelo en la tienda pública para verlo.', 'ok');
+    } catch (err) {
+      showTemaStatus('Error guardando el tema: ' + err.message, 'error');
+    } finally {
+      temaTiendaGuardando = false;
+      setTemaBotonesDisabled(false);
+    }
+  }
+
+  document.querySelectorAll('.tema-opcion').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      guardarTemaTienda(btn.dataset.tema);
+    });
+  });
 
   document.getElementById('guardarTasaBtn').addEventListener('click', async function () {
     const bcv = parseFloat(document.getElementById('cfgTasaBcv').value);
