@@ -12,7 +12,7 @@
     --gold: #C9A768; --line: #E7DAD3; --error: #B23B3B; --ok: #2F6B4F;
   }
   * { box-sizing: border-box; }
-  body { margin:0; min-height:100dvh; background:var(--bg); font-family:'Inter',sans-serif; color:var(--ink); }
+  body { margin:0; min-height:100dvh; background:var(--bg); font-family:'Inter',sans-serif; color:var(--ink); overflow-x:hidden; }
   .wrap { max-width:480px; margin:0 auto; padding:24px; min-height:100dvh; display:flex; flex-direction:column; }
 
   /* --- Sidebar del panel (después de iniciar sesión) --- */
@@ -30,7 +30,7 @@
   .nav-item:hover { background:var(--bg); }
   .nav-item.active { background:var(--wine); color:#fff; }
   .sidebar-footer { margin-top:auto; padding-top:14px; border-top:1px solid var(--line); font-size:12px; padding-left:10px; padding-right:10px; }
-  .main-content { flex:1; min-width:0; padding:28px 32px; max-width:920px; }
+  .main-content { flex:1; min-width:0; padding:28px 32px; max-width:920px; overflow-x:hidden; }
 
   @media (max-width:760px) {
     #panelView { flex-direction:column; }
@@ -149,7 +149,7 @@
   }
   .producto-form h2 { font-family:'Fraunces',serif; font-size:18px; font-weight:600; margin:0 0 10px; }
   .producto-form label { display:block; font-size:13px; font-weight:500; margin:12px 0 6px; }
-  .producto-form input, .producto-form textarea {
+  .producto-form input, .producto-form textarea, .producto-form select {
     width:100%; padding:10px 12px; border:1.5px solid var(--line); border-radius:8px;
     font-size:14px; font-family:inherit; background:#fff; color:var(--ink); resize:vertical;
   }
@@ -217,6 +217,112 @@
     align-self:flex-end; background:transparent; color:var(--error); border:none;
     font-size:12px; padding:2px; width:auto;
   }
+
+  /* --- Compras: supplier invoice intake --- */
+  #comprasForm { max-width:100%; }
+  #comprasForm h2 { margin-top:8px; }
+  .compras-toolbar {
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:8px;
+  }
+  .compras-toolbar .btn-ghost { width:auto; }
+  .compras-borrador-label { font-size:13px; color:#6B5E5A; }
+  .compras-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:0 12px;
+  }
+  .compras-grid .compras-span-2, .compra-linea-grid .compras-span-2 { grid-column:1 / -1; }
+  .compras-ac { position:relative; }
+  .compras-ac-list {
+    display:none; position:absolute; left:0; right:0; top:100%; z-index:8;
+    background:#fff; border:1.5px solid var(--line); border-radius:8px;
+    max-height:180px; overflow-y:auto; margin-top:4px;
+  }
+  .compras-ac-item {
+    display:block; width:100%; text-align:left; background:none; border:none;
+    padding:9px 12px; font-size:13px; font-weight:500; color:var(--ink); border-radius:0;
+  }
+  .compras-ac-item:hover, .compras-ac-item.active { background:var(--bg); }
+  .compras-lineas-acciones {
+    display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 12px;
+  }
+  .compras-lineas-acciones button { width:auto; }
+  .compra-linea {
+    border:1.5px solid var(--line); border-radius:10px; padding:12px;
+    margin-bottom:12px; background:#FBF6F3; max-width:100%;
+  }
+  .compra-linea-head {
+    display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;
+  }
+  .compra-linea-head strong { font-size:14px; }
+  .compra-linea .quitar-linea {
+    background:transparent; color:var(--error); border:none; font-size:12px; padding:2px; width:auto;
+  }
+  .compra-modo {
+    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;
+  }
+  .compra-modo label {
+    display:flex; align-items:center; gap:6px; margin:0; font-size:13px; font-weight:500;
+  }
+  .compra-modo input { width:auto; margin:0; }
+  .compra-linea-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:0 10px;
+  }
+  .compra-calc {
+    display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;
+  }
+  .compra-calc-card {
+    background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 10px;
+    min-width:0;
+  }
+  .compra-calc-card .k { font-size:11px; color:#6B5E5A; }
+  .compra-calc-card .v { font-size:14px; font-weight:600; margin-top:2px; word-break:break-word; }
+  .compra-precios-edit {
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:10px;
+  }
+  .compra-compare {
+    font-size:12px; color:#6B5E5A; margin-top:8px; line-height:1.45;
+  }
+  .margen-badge {
+    display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;
+  }
+  .margen-ok { background:#DCEBDD; color:var(--ok); }
+  .margen-alerta { background:#F3E9D8; color:#8A5A1E; }
+  .margen-negativo { background:#F3DADA; color:var(--error); }
+  .compras-totales {
+    display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px;
+    padding:12px; background:#fff; border:1.5px solid var(--wine); border-radius:10px; margin-top:8px;
+  }
+  .compras-totales .amount { font-family:'Fraunces',serif; font-size:20px; font-weight:600; color:var(--wine); }
+  .compras-acciones { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .compras-acciones button { flex:1; min-width:140px; padding:12px; }
+  .btn-aplicar-compra { background:var(--ok); color:#fff; }
+  #comprasStatus, #comprasApplyResumen { margin-top:10px; font-size:13px; }
+  #comprasStatus.error { color:var(--error); }
+  #comprasStatus.ok { color:var(--ok); }
+  .compra-hist-card {
+    border:1.5px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px;
+  }
+  .compra-hist-card .cabecera { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+  .compra-hist-card .meta { font-size:12px; color:#6B5E5A; margin-top:2px; }
+  .compra-hist-acciones { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .compra-hist-acciones button { width:auto; }
+  .compra-alerta-row {
+    display:flex; justify-content:space-between; align-items:flex-start; gap:8px;
+    padding:9px 0; border-bottom:1px solid var(--line); font-size:13px;
+  }
+  .compra-alerta-row .info { min-width:0; flex:1; }
+  .compras-resultados { display:flex; flex-direction:column; gap:6px; margin-top:8px; }
+  .compras-shade-list { display:flex; flex-direction:column; gap:6px; margin-top:6px; }
+  #comprasForm[data-readonly="1"] .compras-editor input,
+  #comprasForm[data-readonly="1"] .compras-editor select,
+  #comprasForm[data-readonly="1"] .compras-editor textarea { pointer-events:none; opacity:.75; }
+  #comprasForm[data-readonly="1"] .compras-edit-only { display:none !important; }
+
+  @media (max-width:760px) {
+    .compras-grid, .compra-linea-grid, .compra-calc, .compra-precios-edit {
+      grid-template-columns:1fr;
+    }
+    .compras-acciones button { min-width:100%; }
+  }
 </style>
 </head>
 <body>
@@ -252,6 +358,7 @@
       <button type="button" class="nav-item active" data-seccion="ventaForm">🛒 Vender</button>
       <button type="button" class="nav-item" data-seccion="clienteForm">👤 Clientes</button>
       <button type="button" class="nav-item" data-seccion="pedidosForm">📦 Pedidos</button>
+      <button type="button" class="nav-item" data-seccion="comprasForm">🧾 Compras</button>
       <button type="button" class="nav-item" data-seccion="analiticaForm">📊 Analítica</button>
       <button type="button" class="nav-item" data-seccion="productoForm">➕ Nuevo producto</button>
       <button type="button" class="nav-item" data-seccion="editProductoForm">✏️ Editar producto</button>
@@ -446,6 +553,114 @@
     </div>
 
 
+    <div class="producto-form" id="comprasForm" style="display:none;">
+      <h2>Compras a proveedores</h2>
+      <p class="sub" style="margin:0 0 10px;">Carga la factura, revisa el costo puesto y el colchón, y aplica el stock cuando esté lista. Los borradores del chat también aparecen aquí.</p>
+
+      <div class="compras-editor">
+      <div class="compras-toolbar">
+        <button type="button" class="btn-ghost" id="comprasNuevaBtn">Nueva factura</button>
+        <span class="compras-borrador-label" id="comprasBorradorLabel">Factura nueva</span>
+      </div>
+
+      <div class="compras-grid">
+        <div class="compras-span-2 compras-ac">
+          <label for="compraProveedor">Proveedor</label>
+          <input type="text" id="compraProveedor" placeholder="Escribe para buscar o crear" autocomplete="off" />
+          <div class="compras-ac-list" id="compraProveedorLista"></div>
+        </div>
+        <div>
+          <label for="compraNumero">Nro. factura</label>
+          <input type="text" id="compraNumero" placeholder="Ej: 000123" />
+        </div>
+        <div>
+          <label for="compraFecha">Fecha</label>
+          <input type="date" id="compraFecha" />
+        </div>
+        <div>
+          <label for="compraMoneda">Moneda</label>
+          <select id="compraMoneda">
+            <option value="USD">USD</option>
+            <option value="VES">VES (bolívares)</option>
+          </select>
+        </div>
+        <div id="compraTasaWrap" style="display:none;">
+          <label for="compraTasa">Tasa usada (Bs por USD)</label>
+          <input type="number" step="0.0001" min="0" id="compraTasa" placeholder="Se llena con el BCV más reciente" />
+        </div>
+        <div>
+          <label for="compraFlete">Flete USD (opcional)</label>
+          <input type="number" step="0.01" min="0" id="compraFlete" placeholder="0.00" />
+        </div>
+        <div>
+          <label for="compraProrrateo">Prorrateo del flete y otros costos</label>
+          <select id="compraProrrateo">
+            <option value="valor" selected>Por valor de la línea</option>
+            <option value="unidades">Por unidades</option>
+          </select>
+        </div>
+        <div>
+          <label for="compraOtros">Otros costos USD (opcional)</label>
+          <input type="number" step="0.01" min="0" id="compraOtros" placeholder="0.00" />
+        </div>
+        <div>
+          <label for="compraColchon">Colchón %</label>
+          <input type="number" step="0.01" id="compraColchon" />
+        </div>
+        <div>
+          <label for="compraMargenDetal">Margen detal %</label>
+          <input type="number" step="0.01" id="compraMargenDetal" />
+        </div>
+        <div>
+          <label for="compraMargenMayor">Margen mayor %</label>
+          <input type="number" step="0.01" id="compraMargenMayor" />
+        </div>
+        <div>
+          <label for="compraMargenGranMayor">Margen gran mayor %</label>
+          <input type="number" step="0.01" id="compraMargenGranMayor" />
+        </div>
+        <div class="compras-span-2">
+          <label for="compraNotas">Notas (opcional)</label>
+          <textarea id="compraNotas" rows="2" placeholder="Ej: llegó incompleto, revisar tono 02"></textarea>
+        </div>
+      </div>
+
+      <h2 style="margin-top:22px;">Líneas de la factura</h2>
+      <p class="sub" style="margin:0 0 8px;">Busca un producto y su tono, o agrega uno nuevo. El costo unitario va en la moneda de la factura.</p>
+      <div class="compras-lineas-acciones compras-edit-only">
+        <button type="button" class="btn-ghost" id="comprasAgregarLineaBtn">+ Agregar línea</button>
+        <button type="button" class="btn-ghost" id="comprasMarcarPreciosBtn">Marcar actualizar precios</button>
+        <button type="button" class="btn-ghost" id="comprasDesmarcarPreciosBtn">Desmarcar actualizar precios</button>
+      </div>
+      <div id="comprasLineas"></div>
+
+      <div class="compras-totales">
+        <div>
+          <div class="label" style="font-size:13px; color:#6B5E5A;">Costo puesto total (USD)</div>
+          <div class="amount" id="comprasTotalPuesto">$0.00</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="label" style="font-size:13px; color:#6B5E5A;">Unidades</div>
+          <div class="amount" id="comprasTotalUnidades">0</div>
+        </div>
+      </div>
+
+      <div class="compras-acciones compras-edit-only">
+        <button type="button" class="btn-confirm" id="comprasGuardarBtn" style="margin-top:0;">Guardar borrador</button>
+        <button type="button" class="btn-aplicar-compra" id="comprasAplicarBtn">Aplicar al inventario</button>
+      </div>
+      <p id="comprasStatus"></p>
+      <div id="comprasApplyResumen"></div>
+      </div>
+
+      <h2 style="margin-top:26px;">Historial de compras</h2>
+      <div id="comprasHistorial"></div>
+
+      <h2 style="margin-top:26px;">Alerta de margen de reinversión</h2>
+      <p class="sub" style="margin:0 0 8px;">Productos activos con costo real cargado cuyo margen de reinversión, con el colchón de hoy, quedó por debajo del detal o en negativo.</p>
+      <div id="comprasAlertasMargen"></div>
+    </div>
+
     <div id="ventaForm">
       <div class="search-box" style="display:flex; gap:8px; align-items:center;">
         <input type="text" id="searchInput" placeholder="Buscar por nombre, marca o código..." style="flex:1;" />
@@ -541,7 +756,7 @@
   }
 
   // --- Navegación del panel: una sola sección visible a la vez ---
-  const SECCIONES_PANEL = ['ventaForm', 'clienteForm', 'pedidosForm', 'analiticaForm', 'productoForm', 'editProductoForm', 'configForm'];
+  const SECCIONES_PANEL = ['ventaForm', 'clienteForm', 'pedidosForm', 'comprasForm', 'analiticaForm', 'productoForm', 'editProductoForm', 'configForm'];
 
   function mostrarSeccion(idSeccion) {
     SECCIONES_PANEL.forEach(function (id) {
@@ -558,6 +773,7 @@
     if (idSeccion === 'configForm') cargarConfigActual();
     if (idSeccion === 'clienteForm') limpiarSeccionClientes();
     if (idSeccion === 'editProductoForm') limpiarSeccionEditarProducto();
+    if (idSeccion === 'comprasForm') cargarSeccionCompras();
   }
 
   document.querySelectorAll('.nav-item[data-seccion]').forEach(function (btn) {
@@ -839,7 +1055,7 @@
     if (carritoEsGranMayor) {
       const banner = document.createElement('div');
       banner.style.cssText = 'font-size:12px; color:var(--wine); font-weight:600; margin-bottom:4px;';
-      banner.textContent = '🎉 El carrito alcanzó Gran Mayor — todo el pedido quedó a ese precio.';
+      banner.textContent = '🎉 El carrito alcanzó Gran Mayor: todo el pedido quedó a ese precio.';
       cartListEl.appendChild(banner);
     }
 
@@ -1022,7 +1238,7 @@
       itemsHtml +=
         '<div class="pedido-item-row" data-item-id="' + item.id + '">' +
           '<div>' +
-            '<div>' + nombreProducto + (marca ? ' — ' + marca : '') + '</div>' +
+            '<div>' + nombreProducto + (marca ? ' · ' + marca : '') + '</div>' +
             '<div style="color:#8A7A74;">' + (tono || 'Único') + ' · $' + Number(item.precio_unitario).toFixed(2) + ' (' + item.nivel_precio_aplicado + ')</div>' +
           '</div>' +
           '<div style="display:flex; align-items:center; gap:8px;">' +
@@ -1173,7 +1389,7 @@
     const grupos = agruparPorClave(ventas, function (v) { return v.producto_id; });
     const filas = Object.values(grupos).map(function (items) {
       return {
-        nombre: items[0].producto_nombre + (items[0].marca ? ' — ' + items[0].marca : ''),
+        nombre: items[0].producto_nombre + (items[0].marca ? ' · ' + items[0].marca : ''),
         unidades: items.reduce(function (s, i) { return s + i.cantidad; }, 0),
         ingresos: items.reduce(function (s, i) { return s + Number(i.subtotal); }, 0)
       };
@@ -1223,7 +1439,7 @@
     function listaCorta(items, badgeClass, badgeTexto) {
       if (items.length === 0) return '<p class="sub" style="margin:4px 0 10px;">Ninguno.</p>';
       return items.slice(0, 8).map(function (p) {
-        return '<div class="ranking-row"><span class="nombre">' + p.nombre + (p.marca ? ' — ' + p.marca : '') + '</span>' +
+        return '<div class="ranking-row"><span class="nombre">' + p.nombre + (p.marca ? ' · ' + p.marca : '') + '</span>' +
           '<span class="salud-badge ' + badgeClass + '">' + badgeTexto + '</span></div>';
       }).join('') + (items.length > 8 ? '<p class="sub" style="margin:4px 0;">+' + (items.length - 8) + ' más</p>' : '');
     }
@@ -1507,7 +1723,7 @@
       document.getElementById('prodPrecioDetal').value = detal.toFixed(2);
       document.getElementById('prodPrecioMayor').value = mayor.toFixed(2);
       document.getElementById('prodPrecioGranMayor').value = granMayor.toFixed(2);
-      showProductoStatus('Sugerencia calculada — ajústala si quieres antes de guardar.', 'ok');
+      showProductoStatus('Sugerencia calculada. Ajústala si quieres antes de guardar.', 'ok');
     } catch (err) {
       showProductoStatus('No se pudo calcular la sugerencia: ' + err.message, 'error');
     }
@@ -1984,6 +2200,972 @@
     }
   });
 
+
+  // --- Compras: supplier invoice intake, landed cost, and reinvestment pricing ---
+  const comprasStatusEl = document.getElementById('comprasStatus');
+  const comprasLineasEl = document.getElementById('comprasLineas');
+  const comprasHistorialEl = document.getElementById('comprasHistorial');
+  const comprasAlertasEl = document.getElementById('comprasAlertasMargen');
+  const comprasApplyResumenEl = document.getElementById('comprasApplyResumen');
+  let comprasLineas = [];
+  let compraEditandoId = null;
+  let compraSoloLectura = false;
+  let comprasProveedoresCache = [];
+  let comprasTasaActual = null;
+  let comprasDefaults = { colchon: 0, detal: 30, mayor: 20, granMayor: 10, bcv: null, binance: null };
+  let comprasLineaSeq = 1;
+  let comprasSeccionLista = false;
+
+  function showComprasStatus(msg, type) {
+    comprasStatusEl.textContent = msg;
+    comprasStatusEl.className = type || '';
+  }
+
+  function escapeHtml(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function roundN(n, digits) {
+    const f = Math.pow(10, digits);
+    return Math.round((Number(n) + Number.EPSILON) * f) / f;
+  }
+
+  function numOr(value, fallback) {
+    const n = parseFloat(value);
+    return isNaN(n) ? fallback : n;
+  }
+
+  function hoyISO() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + m + '-' + day;
+  }
+
+  function formatoUsd(n) {
+    if (n == null || isNaN(n)) return 'n/d';
+    return '$' + Number(n).toFixed(2);
+  }
+
+  function margenReinversion(precio, colchonPct, costoPuesto) {
+    if (precio == null || costoPuesto == null || costoPuesto <= 0) return null;
+    const colchon = 1 + (Number(colchonPct) || 0) / 100;
+    if (colchon <= 0) return null;
+    return ((Number(precio) / colchon) - Number(costoPuesto)) / Number(costoPuesto) * 100;
+  }
+
+  function claseMargen(margen, objetivo) {
+    if (margen == null || isNaN(margen)) return '';
+    if (margen < 0) return 'margen-negativo';
+    if (margen < objetivo) return 'margen-alerta';
+    return 'margen-ok';
+  }
+
+  function textoMargen(margen) {
+    if (margen == null || isNaN(margen)) return 'Sin dato';
+    return margen.toFixed(1) + '%';
+  }
+
+  function badgeMargenHtml(margen, objetivo) {
+    const clase = claseMargen(margen, objetivo);
+    if (!clase) return '<span class="margen-badge margen-alerta">Sin dato</span>';
+    let etiqueta = 'En meta';
+    if (clase === 'margen-negativo') etiqueta = 'Negativo';
+    else if (clase === 'margen-alerta') etiqueta = 'Bajo meta';
+    return '<span class="margen-badge ' + clase + '">' + etiqueta + ' · ' + textoMargen(margen) + '</span>';
+  }
+
+  async function cargarDefaultsCompras() {
+    const { data: tasa } = await supabaseClient
+      .from('tasas_cambio').select('*').order('fecha', { ascending: false }).limit(1).maybeSingle();
+    if (tasa) {
+      comprasTasaActual = tasa;
+      comprasDefaults.colchon = numOr(tasa.colchon_pct, 0);
+      comprasDefaults.bcv = numOr(tasa.tasa_bcv, null);
+      comprasDefaults.binance = numOr(tasa.tasa_binance_p2p, null);
+    }
+
+    const { data: config } = await supabaseClient
+      .from('config_precios').select('*').order('actualizado_en', { ascending: false }).limit(1).maybeSingle();
+    if (config) {
+      comprasDefaults.detal = numOr(config.margen_detal_pct, 30);
+      comprasDefaults.mayor = numOr(config.margen_mayor_pct, 20);
+      comprasDefaults.granMayor = numOr(config.margen_gran_mayor_pct, 10);
+    } else {
+      comprasDefaults.detal = 30;
+      comprasDefaults.mayor = 20;
+      comprasDefaults.granMayor = 10;
+    }
+
+    const { data: proveedores } = await supabaseClient
+      .from('proveedores').select('id, nombre').order('nombre');
+    comprasProveedoresCache = proveedores || [];
+  }
+
+  function leerCabeceraCompra() {
+    return {
+      proveedorNombre: document.getElementById('compraProveedor').value.trim(),
+      numero: document.getElementById('compraNumero').value.trim(),
+      fecha: document.getElementById('compraFecha').value || hoyISO(),
+      moneda: document.getElementById('compraMoneda').value,
+      tasa: numOr(document.getElementById('compraTasa').value, null),
+      flete: Math.max(0, numOr(document.getElementById('compraFlete').value, 0)),
+      otros: Math.max(0, numOr(document.getElementById('compraOtros').value, 0)),
+      prorrateo: document.getElementById('compraProrrateo').value === 'unidades' ? 'unidades' : 'valor',
+      colchon: numOr(document.getElementById('compraColchon').value, 0),
+      margenDetal: numOr(document.getElementById('compraMargenDetal').value, 30),
+      margenMayor: numOr(document.getElementById('compraMargenMayor').value, 20),
+      margenGranMayor: numOr(document.getElementById('compraMargenGranMayor').value, 10),
+      notas: document.getElementById('compraNotas').value.trim()
+    };
+  }
+
+  function actualizarVisibilidadTasa() {
+    const esVes = document.getElementById('compraMoneda').value === 'VES';
+    document.getElementById('compraTasaWrap').style.display = esVes ? 'block' : 'none';
+    if (esVes && !document.getElementById('compraTasa').value && comprasDefaults.bcv) {
+      document.getElementById('compraTasa').value = comprasDefaults.bcv;
+    }
+  }
+
+  function nuevaLineaCompra() {
+    return {
+      localId: comprasLineaSeq++,
+      descripcion_factura: '',
+      producto_id: null,
+      variante_id: null,
+      productoNombre: '',
+      productoMarca: '',
+      tono: '',
+      precioDetalActual: null,
+      precioMayorActual: null,
+      precioGranMayorActual: null,
+      es_producto_nuevo: false,
+      nuevo_nombre: '',
+      nueva_marca: '',
+      nueva_categoria: '',
+      nuevo_tono: 'Único',
+      nuevo_codigo_barra: '',
+      cantidad: 1,
+      costo_unitario_factura: '',
+      precio_detal_aprobado: '',
+      precio_mayor_aprobado: '',
+      precio_gran_mayor_aprobado: '',
+      preciosManual: false,
+      actualizar_precios: false,
+      busqueda: ''
+    };
+  }
+
+  function costoUsdDesdeFactura(linea, cab) {
+    const costoFactura = parseFloat(linea.costo_unitario_factura);
+    if (isNaN(costoFactura) || costoFactura < 0) return null;
+    if (cab.moneda === 'VES') {
+      if (!cab.tasa || cab.tasa <= 0) return null;
+      return roundN(costoFactura / cab.tasa, 4);
+    }
+    return roundN(costoFactura, 4);
+  }
+
+  // Mirror aplicar_compra: convert to USD, prorate freight, then suggest prices.
+  function calcularLineasCompra() {
+    const cab = leerCabeceraCompra();
+    const extra = cab.flete + cab.otros;
+    const calc = comprasLineas.map(function (linea) {
+      return {
+        linea: linea,
+        costoUsd: costoUsdDesdeFactura(linea, cab),
+        cantidad: Math.max(0, parseInt(linea.cantidad, 10) || 0)
+      };
+    });
+
+    let sumValor = 0;
+    let sumUnidades = 0;
+    calc.forEach(function (row) {
+      if (row.costoUsd != null && row.cantidad > 0) {
+        sumValor += row.costoUsd * row.cantidad;
+        sumUnidades += row.cantidad;
+      }
+    });
+
+    let assigned = 0;
+    const lastIndex = calc.length - 1;
+    calc.forEach(function (row, idx) {
+      let lineExtra = 0;
+      if (extra === 0 || row.cantidad <= 0 || row.costoUsd == null) {
+        lineExtra = 0;
+      } else if (idx === lastIndex) {
+        lineExtra = extra - assigned;
+      } else if (cab.prorrateo === 'unidades' || sumValor === 0) {
+        lineExtra = sumUnidades > 0 ? roundN(extra * row.cantidad / sumUnidades, 4) : 0;
+      } else {
+        lineExtra = roundN(extra * (row.costoUsd * row.cantidad) / sumValor, 4);
+      }
+      if (row.costoUsd != null && row.cantidad > 0) assigned += lineExtra;
+
+      const fleteUnit = row.cantidad > 0 ? roundN(lineExtra / row.cantidad, 4) : 0;
+      const puesto = row.costoUsd == null ? null : roundN(row.costoUsd + fleteUnit, 4);
+      const conColchon = puesto == null ? null : puesto * (1 + cab.colchon / 100);
+      const sugDetal = conColchon == null ? null : roundN(conColchon * (1 + cab.margenDetal / 100), 2);
+      const sugMayor = conColchon == null ? null : roundN(conColchon * (1 + cab.margenMayor / 100), 2);
+      const sugGran = conColchon == null ? null : roundN(conColchon * (1 + cab.margenGranMayor / 100), 2);
+
+      row.fleteUnit = fleteUnit;
+      row.puesto = puesto;
+      row.conColchon = conColchon;
+      row.sugDetal = sugDetal;
+      row.sugMayor = sugMayor;
+      row.sugGran = sugGran;
+
+      if (!row.linea.preciosManual) {
+        row.linea.precio_detal_aprobado = sugDetal == null ? '' : sugDetal.toFixed(2);
+        row.linea.precio_mayor_aprobado = sugMayor == null ? '' : sugMayor.toFixed(2);
+        row.linea.precio_gran_mayor_aprobado = sugGran == null ? '' : sugGran.toFixed(2);
+      }
+    });
+
+    return { cab: cab, calc: calc };
+  }
+
+  function precioAprobado(linea, campo, sugerido) {
+    const n = parseFloat(linea[campo]);
+    if (!isNaN(n)) return n;
+    return sugerido;
+  }
+
+  function actualizarCalculosEnDom() {
+    const resultado = calcularLineasCompra();
+    let totalPuesto = 0;
+    let totalUnidades = 0;
+
+    resultado.calc.forEach(function (row) {
+      const card = comprasLineasEl.querySelector('[data-local-id="' + row.linea.localId + '"]');
+      if (!card) return;
+      const puestoEl = card.querySelector('.calc-puesto');
+      const colchonEl = card.querySelector('.calc-colchon');
+      const usdEl = card.querySelector('.calc-usd');
+      if (usdEl) usdEl.textContent = formatoUsd(row.costoUsd);
+      if (puestoEl) puestoEl.textContent = formatoUsd(row.puesto);
+      if (colchonEl) colchonEl.textContent = formatoUsd(row.conColchon);
+
+      if (!row.linea.preciosManual) {
+        const d = card.querySelector('.precio-detal');
+        const m = card.querySelector('.precio-mayor');
+        const g = card.querySelector('.precio-gran');
+        if (d && document.activeElement !== d) d.value = row.linea.precio_detal_aprobado;
+        if (m && document.activeElement !== m) m.value = row.linea.precio_mayor_aprobado;
+        if (g && document.activeElement !== g) g.value = row.linea.precio_gran_mayor_aprobado;
+      }
+
+      const precioDetal = precioAprobado(row.linea, 'precio_detal_aprobado', row.sugDetal);
+      const margen = margenReinversion(precioDetal, resultado.cab.colchon, row.puesto);
+      const badge = card.querySelector('.calc-margen');
+      if (badge) badge.innerHTML = badgeMargenHtml(margen, resultado.cab.margenDetal);
+
+      if (row.puesto != null && row.cantidad > 0) {
+        totalPuesto += row.puesto * row.cantidad;
+        totalUnidades += row.cantidad;
+      }
+    });
+
+    document.getElementById('comprasTotalPuesto').textContent = formatoUsd(totalPuesto);
+    document.getElementById('comprasTotalUnidades').textContent = String(totalUnidades);
+  }
+
+  function renderProveedorLista(filtro) {
+    const lista = document.getElementById('compraProveedorLista');
+    const term = (filtro || '').trim().toLowerCase();
+    const matches = comprasProveedoresCache.filter(function (p) {
+      return !term || (p.nombre || '').toLowerCase().indexOf(term) !== -1;
+    }).slice(0, 8);
+
+    let html = '';
+    matches.forEach(function (p) {
+      html += '<button type="button" class="compras-ac-item" data-nombre="' + escapeHtml(p.nombre) + '">' + escapeHtml(p.nombre) + '</button>';
+    });
+    const exacto = comprasProveedoresCache.some(function (p) {
+      return (p.nombre || '').toLowerCase() === term;
+    });
+    if (term && !exacto) {
+      html += '<button type="button" class="compras-ac-item" data-nombre="' + escapeHtml(document.getElementById('compraProveedor').value.trim()) + '">Crear proveedor: ' + escapeHtml(document.getElementById('compraProveedor').value.trim()) + '</button>';
+    }
+    lista.innerHTML = html;
+    lista.style.display = html ? 'block' : 'none';
+    lista.querySelectorAll('.compras-ac-item').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        document.getElementById('compraProveedor').value = btn.getAttribute('data-nombre');
+        lista.style.display = 'none';
+      });
+    });
+  }
+
+  async function buscarProductosCompra(termino) {
+    const { data, error } = await supabaseClient
+      .from('precios_actuales')
+      .select('*')
+      .or('nombre.ilike.%' + termino + '%,marca.ilike.%' + termino + '%,codigo_barra.ilike.%' + termino + '%,codigo_interno.ilike.%' + termino + '%')
+      .order('nombre')
+      .limit(40);
+    if (error) throw error;
+    const porProducto = {};
+    (data || []).forEach(function (row) {
+      if (!porProducto[row.producto_id]) {
+        porProducto[row.producto_id] = {
+          producto_id: row.producto_id,
+          nombre: row.nombre,
+          marca: row.marca,
+          categoria: row.categoria,
+          codigo_barra: row.codigo_barra,
+          precio_detal: row.precio_detal,
+          precio_mayor: row.precio_mayor,
+          precio_gran_mayor: row.precio_gran_mayor,
+          variantes: []
+        };
+      }
+      porProducto[row.producto_id].variantes.push(row);
+    });
+    return Object.keys(porProducto).map(function (k) { return porProducto[k]; }).slice(0, 8);
+  }
+
+  function renderLineasCompra() {
+    comprasLineasEl.innerHTML = '';
+    if (comprasLineas.length === 0) {
+      comprasLineasEl.innerHTML = '<div class="empty-msg">Todavía no hay líneas. Agrega productos de la factura.</div>';
+      actualizarCalculosEnDom();
+      return;
+    }
+
+    comprasLineas.forEach(function (linea, index) {
+      const card = document.createElement('div');
+      card.className = 'compra-linea';
+      card.dataset.localId = linea.localId;
+      const titulo = linea.es_producto_nuevo
+        ? (linea.nuevo_nombre || 'Producto nuevo')
+        : (linea.productoNombre || linea.descripcion_factura || 'Línea ' + (index + 1));
+
+      card.innerHTML =
+        '<div class="compra-linea-head">' +
+          '<strong>' + escapeHtml(titulo) + '</strong>' +
+          '<button type="button" class="quitar-linea compras-edit-only">Quitar</button>' +
+        '</div>' +
+        '<div class="compra-modo">' +
+          '<label><input type="radio" name="modo-' + linea.localId + '" class="modo-existente" ' + (!linea.es_producto_nuevo ? 'checked' : '') + ' /> Producto existente</label>' +
+          '<label><input type="radio" name="modo-' + linea.localId + '" class="modo-nuevo" ' + (linea.es_producto_nuevo ? 'checked' : '') + ' /> Producto nuevo</label>' +
+        '</div>' +
+        '<div class="bloque-existente" style="display:' + (linea.es_producto_nuevo ? 'none' : 'block') + ';">' +
+          '<label>Buscar producto o tono</label>' +
+          '<input type="text" class="buscar-prod" placeholder="Nombre, marca o código" value="' + escapeHtml(linea.busqueda || linea.productoNombre || '') + '" />' +
+          '<div class="compras-resultados"></div>' +
+          '<div class="compra-compare seleccion-actual">' +
+            (linea.producto_id
+              ? 'Seleccionado: ' + escapeHtml(linea.productoNombre) + (linea.tono ? ' · ' + escapeHtml(linea.tono) : '')
+              : (linea.descripcion_factura ? 'En factura: ' + escapeHtml(linea.descripcion_factura) + '. Falta vincular el producto.' : 'Ningún producto seleccionado.')) +
+          '</div>' +
+        '</div>' +
+        '<div class="bloque-nuevo" style="display:' + (linea.es_producto_nuevo ? 'block' : 'none') + ';">' +
+          '<div class="compra-linea-grid">' +
+            '<div><label>Nombre</label><input type="text" class="nuevo-nombre" value="' + escapeHtml(linea.nuevo_nombre) + '" /></div>' +
+            '<div><label>Marca</label><input type="text" class="nueva-marca" value="' + escapeHtml(linea.nueva_marca) + '" /></div>' +
+            '<div><label>Categoría</label><input type="text" class="nueva-categoria" value="' + escapeHtml(linea.nueva_categoria) + '" /></div>' +
+            '<div><label>Tono</label><input type="text" class="nuevo-tono" value="' + escapeHtml(linea.nuevo_tono || 'Único') + '" /></div>' +
+            '<div class="compras-span-2"><label>Código de barras</label><input type="text" class="nuevo-codigo" value="' + escapeHtml(linea.nuevo_codigo_barra) + '" /></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="compra-linea-grid">' +
+          '<div><label>Cantidad</label><input type="number" min="1" step="1" class="linea-cantidad" value="' + escapeHtml(linea.cantidad) + '" /></div>' +
+          '<div><label>Costo unitario</label><input type="number" min="0" step="0.0001" class="linea-costo" value="' + escapeHtml(linea.costo_unitario_factura) + '" /></div>' +
+        '</div>' +
+        '<div class="compra-calc">' +
+          '<div class="compra-calc-card"><div class="k">Costo USD</div><div class="v calc-usd">n/d</div></div>' +
+          '<div class="compra-calc-card"><div class="k">Costo puesto</div><div class="v calc-puesto">n/d</div></div>' +
+          '<div class="compra-calc-card"><div class="k">Costo con colchón</div><div class="v calc-colchon">n/d</div></div>' +
+          '<div class="compra-calc-card"><div class="k">Margen de reinversión</div><div class="v calc-margen"></div></div>' +
+        '</div>' +
+        '<div class="compra-precios-edit">' +
+          '<div><label>Precio detal</label><input type="number" step="0.01" class="precio-detal" value="' + escapeHtml(linea.precio_detal_aprobado) + '" /></div>' +
+          '<div><label>Precio mayor</label><input type="number" step="0.01" class="precio-mayor" value="' + escapeHtml(linea.precio_mayor_aprobado) + '" /></div>' +
+          '<div><label>Precio gran mayor</label><input type="number" step="0.01" class="precio-gran" value="' + escapeHtml(linea.precio_gran_mayor_aprobado) + '" /></div>' +
+        '</div>' +
+        '<div class="compra-compare precios-actuales">' +
+          (linea.producto_id
+            ? 'Precios publicados hoy: detal ' + formatoUsd(linea.precioDetalActual) + ' · mayor ' + formatoUsd(linea.precioMayorActual) + ' · gran mayor ' + formatoUsd(linea.precioGranMayorActual)
+            : 'Producto nuevo: los precios sugeridos se publicarán al aplicar.') +
+        '</div>' +
+        '<label style="display:flex; align-items:center; gap:8px; margin-top:10px;">' +
+          '<input type="checkbox" class="actualizar-precios" style="width:auto; margin:0;" ' + ((linea.es_producto_nuevo || linea.actualizar_precios) ? 'checked' : '') + (linea.es_producto_nuevo ? ' disabled' : '') + ' />' +
+          'Actualizar precios' + (linea.es_producto_nuevo ? ' (siempre en productos nuevos)' : '') +
+        '</label>';
+
+      card.querySelector('.quitar-linea').addEventListener('click', function () {
+        comprasLineas = comprasLineas.filter(function (l) { return l.localId !== linea.localId; });
+        renderLineasCompra();
+      });
+
+      card.querySelector('.modo-existente').addEventListener('change', function () {
+        linea.es_producto_nuevo = false;
+        renderLineasCompra();
+      });
+      card.querySelector('.modo-nuevo').addEventListener('change', function () {
+        linea.es_producto_nuevo = true;
+        linea.actualizar_precios = true;
+        if (!linea.nuevo_nombre) linea.nuevo_nombre = linea.descripcion_factura || linea.productoNombre || '';
+        renderLineasCompra();
+      });
+
+      const buscarInput = card.querySelector('.buscar-prod');
+      const resultadosEl = card.querySelector('.compras-resultados');
+      let timer = null;
+      buscarInput.addEventListener('input', function () {
+        linea.busqueda = buscarInput.value;
+        clearTimeout(timer);
+        timer = setTimeout(async function () {
+          const term = buscarInput.value.trim();
+          if (!term) {
+            resultadosEl.innerHTML = '';
+            return;
+          }
+          resultadosEl.innerHTML = '<div class="empty-msg">Buscando...</div>';
+          try {
+            const productos = await buscarProductosCompra(term);
+            if (!productos.length) {
+              resultadosEl.innerHTML = '<div class="empty-msg">Sin resultados.</div>';
+              return;
+            }
+            resultadosEl.innerHTML = '';
+            productos.forEach(function (prod) {
+              const box = document.createElement('div');
+              box.className = 'result-item result-card';
+              box.innerHTML =
+                '<div class="result-header">' +
+                  '<div class="info"><div class="name">' + escapeHtml(prod.nombre) + '</div>' +
+                  '<div class="prices">' + escapeHtml(prod.marca || 'Sin marca') + ' · Detal ' + formatoUsd(prod.precio_detal) + '</div></div>' +
+                  '<button type="button" class="btn-add btn-elegir-prod">Elegir</button>' +
+                '</div>' +
+                '<div class="compras-shade-list" style="display:none;"></div>';
+              const shadeList = box.querySelector('.compras-shade-list');
+              box.querySelector('.btn-elegir-prod').addEventListener('click', function () {
+                if (prod.variantes.length === 1) {
+                  seleccionarVarianteCompra(linea, prod, prod.variantes[0]);
+                  return;
+                }
+                shadeList.style.display = shadeList.style.display === 'none' ? 'flex' : 'none';
+                shadeList.innerHTML = '';
+                prod.variantes.forEach(function (v) {
+                  const row = document.createElement('button');
+                  row.type = 'button';
+                  row.className = 'btn-ghost';
+                  row.textContent = (v.tono || 'Único') + ' · ' + v.cantidad_disponible + ' disp.';
+                  row.addEventListener('click', function () {
+                    seleccionarVarianteCompra(linea, prod, v);
+                  });
+                  shadeList.appendChild(row);
+                });
+              });
+              resultadosEl.appendChild(box);
+            });
+          } catch (err) {
+            resultadosEl.innerHTML = '<div class="empty-msg">Error buscando: ' + escapeHtml(err.message) + '</div>';
+          }
+        }, 280);
+      });
+
+      card.querySelector('.nuevo-nombre').addEventListener('input', function (e) { linea.nuevo_nombre = e.target.value; });
+      card.querySelector('.nueva-marca').addEventListener('input', function (e) { linea.nueva_marca = e.target.value; });
+      card.querySelector('.nueva-categoria').addEventListener('input', function (e) { linea.nueva_categoria = e.target.value; });
+      card.querySelector('.nuevo-tono').addEventListener('input', function (e) { linea.nuevo_tono = e.target.value; });
+      card.querySelector('.nuevo-codigo').addEventListener('input', function (e) { linea.nuevo_codigo_barra = e.target.value; });
+      card.querySelector('.linea-cantidad').addEventListener('input', function (e) {
+        linea.cantidad = e.target.value;
+        actualizarCalculosEnDom();
+      });
+      card.querySelector('.linea-costo').addEventListener('input', function (e) {
+        linea.costo_unitario_factura = e.target.value;
+        actualizarCalculosEnDom();
+      });
+      card.querySelector('.precio-detal').addEventListener('input', function (e) {
+        linea.preciosManual = true;
+        linea.precio_detal_aprobado = e.target.value;
+        actualizarCalculosEnDom();
+      });
+      card.querySelector('.precio-mayor').addEventListener('input', function (e) {
+        linea.preciosManual = true;
+        linea.precio_mayor_aprobado = e.target.value;
+      });
+      card.querySelector('.precio-gran').addEventListener('input', function (e) {
+        linea.preciosManual = true;
+        linea.precio_gran_mayor_aprobado = e.target.value;
+      });
+      card.querySelector('.actualizar-precios').addEventListener('change', function (e) {
+        linea.actualizar_precios = linea.es_producto_nuevo ? true : e.target.checked;
+      });
+
+      comprasLineasEl.appendChild(card);
+    });
+
+    actualizarCalculosEnDom();
+  }
+
+  function seleccionarVarianteCompra(linea, prod, variante) {
+    linea.es_producto_nuevo = false;
+    linea.producto_id = prod.producto_id;
+    linea.variante_id = variante.variante_id;
+    linea.productoNombre = prod.nombre;
+    linea.productoMarca = prod.marca || '';
+    linea.tono = variante.tono || 'Único';
+    linea.precioDetalActual = prod.precio_detal;
+    linea.precioMayorActual = prod.precio_mayor;
+    linea.precioGranMayorActual = prod.precio_gran_mayor;
+    linea.descripcion_factura = linea.descripcion_factura || (prod.nombre + (variante.tono ? ' ' + variante.tono : ''));
+    linea.busqueda = prod.nombre;
+    linea.actualizar_precios = false;
+    renderLineasCompra();
+  }
+
+  function setComprasSoloLectura(flag) {
+    compraSoloLectura = !!flag;
+    document.getElementById('comprasForm').setAttribute('data-readonly', flag ? '1' : '0');
+  }
+
+  function llenarCabeceraDesdeCompra(compra) {
+    document.getElementById('compraProveedor').value = compra.proveedores ? compra.proveedores.nombre : '';
+    document.getElementById('compraNumero').value = compra.numero_factura || '';
+    document.getElementById('compraFecha').value = compra.fecha || hoyISO();
+    document.getElementById('compraMoneda').value = compra.moneda || 'USD';
+    document.getElementById('compraTasa').value = compra.tasa_cambio_usada || comprasDefaults.bcv || '';
+    document.getElementById('compraFlete').value = compra.flete_usd != null ? compra.flete_usd : '';
+    document.getElementById('compraOtros').value = compra.otros_costos_usd != null ? compra.otros_costos_usd : '';
+    document.getElementById('compraProrrateo').value = compra.prorrateo_modo || 'valor';
+    document.getElementById('compraColchon').value = compra.colchon_pct_aplicado != null ? compra.colchon_pct_aplicado : comprasDefaults.colchon;
+    document.getElementById('compraMargenDetal').value = compra.margen_detal_pct != null ? compra.margen_detal_pct : comprasDefaults.detal;
+    document.getElementById('compraMargenMayor').value = compra.margen_mayor_pct != null ? compra.margen_mayor_pct : comprasDefaults.mayor;
+    document.getElementById('compraMargenGranMayor').value = compra.margen_gran_mayor_pct != null ? compra.margen_gran_mayor_pct : comprasDefaults.granMayor;
+    document.getElementById('compraNotas').value = compra.notas || '';
+    actualizarVisibilidadTasa();
+  }
+
+  async function iniciarNuevaCompra() {
+    await cargarDefaultsCompras();
+    compraEditandoId = null;
+    setComprasSoloLectura(false);
+    document.getElementById('comprasBorradorLabel').textContent = 'Factura nueva';
+    document.getElementById('compraProveedor').value = '';
+    document.getElementById('compraNumero').value = '';
+    document.getElementById('compraFecha').value = hoyISO();
+    document.getElementById('compraMoneda').value = 'USD';
+    document.getElementById('compraTasa').value = comprasDefaults.bcv || '';
+    document.getElementById('compraFlete').value = '';
+    document.getElementById('compraOtros').value = '';
+    document.getElementById('compraProrrateo').value = 'valor';
+    document.getElementById('compraColchon').value = comprasDefaults.colchon;
+    document.getElementById('compraMargenDetal').value = comprasDefaults.detal;
+    document.getElementById('compraMargenMayor').value = comprasDefaults.mayor;
+    document.getElementById('compraMargenGranMayor').value = comprasDefaults.granMayor;
+    document.getElementById('compraNotas').value = '';
+    actualizarVisibilidadTasa();
+    comprasLineas = [nuevaLineaCompra()];
+    comprasApplyResumenEl.innerHTML = '';
+    renderLineasCompra();
+    showComprasStatus('', '');
+  }
+
+  async function abrirCompra(compraId) {
+    showComprasStatus('Cargando factura...', '');
+    try {
+      await cargarDefaultsCompras();
+      const { data: compra, error } = await supabaseClient
+        .from('compras')
+        .select('*, proveedores(id, nombre), compra_items(*)')
+        .eq('id', compraId)
+        .single();
+      if (error) throw error;
+
+      compraEditandoId = compra.id;
+      const esBorrador = compra.estado === 'borrador';
+      setComprasSoloLectura(!esBorrador);
+      document.getElementById('comprasBorradorLabel').textContent =
+        (esBorrador ? 'Borrador #' : (compra.estado === 'aplicada' ? 'Aplicada #' : 'Anulada #')) + compra.id;
+      llenarCabeceraDesdeCompra(compra);
+
+      const items = (compra.compra_items || []).slice().sort(function (a, b) { return a.id - b.id; });
+      const productoIds = items.map(function (it) { return it.producto_id; }).filter(Boolean);
+      let productosPorId = {};
+      if (productoIds.length) {
+        const { data: productos } = await supabaseClient
+          .from('productos')
+          .select('id, nombre, marca, precio_detal, precio_mayor, precio_gran_mayor')
+          .in('id', productoIds);
+        (productos || []).forEach(function (p) { productosPorId[p.id] = p; });
+      }
+      const varianteIds = items.map(function (it) { return it.variante_id; }).filter(Boolean);
+      let tonosPorId = {};
+      if (varianteIds.length) {
+        const { data: variantes } = await supabaseClient
+          .from('variantes').select('id, tono').in('id', varianteIds);
+        (variantes || []).forEach(function (v) { tonosPorId[v.id] = v.tono; });
+      }
+
+      comprasLineas = items.map(function (it) {
+        const prod = it.producto_id ? productosPorId[it.producto_id] : null;
+        const linea = nuevaLineaCompra();
+        linea.descripcion_factura = it.descripcion_factura || '';
+        linea.producto_id = it.producto_id;
+        linea.variante_id = it.variante_id;
+        linea.productoNombre = prod ? prod.nombre : '';
+        linea.productoMarca = prod ? (prod.marca || '') : '';
+        linea.tono = it.variante_id ? (tonosPorId[it.variante_id] || it.nuevo_tono || '') : (it.nuevo_tono || '');
+        linea.precioDetalActual = prod ? prod.precio_detal : null;
+        linea.precioMayorActual = prod ? prod.precio_mayor : null;
+        linea.precioGranMayorActual = prod ? prod.precio_gran_mayor : null;
+        linea.es_producto_nuevo = !!it.es_producto_nuevo;
+        linea.nuevo_nombre = it.nuevo_nombre || '';
+        linea.nueva_marca = it.nueva_marca || '';
+        linea.nueva_categoria = it.nueva_categoria || '';
+        linea.nuevo_tono = it.nuevo_tono || 'Único';
+        linea.nuevo_codigo_barra = it.nuevo_codigo_barra || '';
+        linea.cantidad = it.cantidad;
+        linea.costo_unitario_factura = it.costo_unitario_factura != null
+          ? it.costo_unitario_factura
+          : (it.costo_unitario_usd != null ? it.costo_unitario_usd : '');
+        linea.precio_detal_aprobado = it.precio_detal_aprobado != null ? it.precio_detal_aprobado : (it.precio_detal_sugerido || '');
+        linea.precio_mayor_aprobado = it.precio_mayor_aprobado != null ? it.precio_mayor_aprobado : (it.precio_mayor_sugerido || '');
+        linea.precio_gran_mayor_aprobado = it.precio_gran_mayor_aprobado != null ? it.precio_gran_mayor_aprobado : (it.precio_gran_mayor_sugerido || '');
+        linea.preciosManual = it.precio_detal_aprobado != null || it.precio_mayor_aprobado != null || it.precio_gran_mayor_aprobado != null;
+        linea.actualizar_precios = !!it.actualizar_precios || !!it.es_producto_nuevo;
+        linea.busqueda = prod ? prod.nombre : (it.descripcion_factura || '');
+        return linea;
+      });
+      if (comprasLineas.length === 0 && esBorrador) comprasLineas = [nuevaLineaCompra()];
+      renderLineasCompra();
+      showComprasStatus(esBorrador ? 'Borrador cargado. Puedes seguir editándolo.' : 'Esta factura ya no se puede editar.', esBorrador ? 'ok' : '');
+      document.getElementById('comprasForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch (err) {
+      showComprasStatus('No se pudo abrir la factura: ' + err.message, 'error');
+    }
+  }
+
+  async function resolverProveedorId(nombre) {
+    if (!nombre) return null;
+    const { data: existentes, error: buscarError } = await supabaseClient
+      .from('proveedores').select('id, nombre').ilike('nombre', nombre).limit(1);
+    if (buscarError) throw buscarError;
+    if (existentes && existentes.length > 0) return existentes[0].id;
+    const { data: nuevo, error: crearError } = await supabaseClient
+      .from('proveedores').insert({ nombre: nombre }).select('id').single();
+    if (crearError) throw crearError;
+    comprasProveedoresCache.push({ id: nuevo.id, nombre: nombre });
+    return nuevo.id;
+  }
+
+  function validarCompraParaGuardar() {
+    const cab = leerCabeceraCompra();
+    if (!cab.proveedorNombre) return 'Indica el proveedor.';
+    if (cab.moneda === 'VES' && (!cab.tasa || cab.tasa <= 0)) return 'Si la factura está en bolívares, indica la tasa usada.';
+    if (!comprasLineas.length) return 'Agrega al menos una línea.';
+    for (let i = 0; i < comprasLineas.length; i++) {
+      const linea = comprasLineas[i];
+      const cantidad = parseInt(linea.cantidad, 10);
+      const costo = parseFloat(linea.costo_unitario_factura);
+      if (!cantidad || cantidad <= 0) return 'La línea ' + (i + 1) + ' necesita una cantidad mayor a 0.';
+      if (isNaN(costo) || costo < 0) return 'La línea ' + (i + 1) + ' necesita un costo unitario.';
+      if (linea.es_producto_nuevo) {
+        if (!linea.nuevo_nombre.trim()) return 'La línea ' + (i + 1) + ' es un producto nuevo y necesita nombre.';
+      } else if (!linea.producto_id || !linea.variante_id) {
+        return 'La línea ' + (i + 1) + ' debe tener un producto y un tono seleccionados.';
+      }
+    }
+    return null;
+  }
+
+  async function guardarBorradorCompra() {
+    if (compraSoloLectura) throw new Error('Esta factura no se puede editar.');
+    const errorValidacion = validarCompraParaGuardar();
+    if (errorValidacion) throw new Error(errorValidacion);
+
+    const resultado = calcularLineasCompra();
+    const cab = resultado.cab;
+    const proveedorId = await resolverProveedorId(cab.proveedorNombre);
+
+    const payload = {
+      proveedor_id: proveedorId,
+      numero_factura: cab.numero || null,
+      fecha: cab.fecha,
+      moneda: cab.moneda,
+      tasa_cambio_usada: cab.moneda === 'VES' ? cab.tasa : null,
+      flete_usd: cab.flete,
+      otros_costos_usd: cab.otros,
+      prorrateo_modo: cab.prorrateo,
+      tasa_bcv_aplicada: comprasDefaults.bcv,
+      tasa_binance_aplicada: comprasDefaults.binance,
+      colchon_pct_aplicado: cab.colchon,
+      margen_detal_pct: cab.margenDetal,
+      margen_mayor_pct: cab.margenMayor,
+      margen_gran_mayor_pct: cab.margenGranMayor,
+      estado: 'borrador',
+      notas: cab.notas || null
+    };
+
+    if (compraEditandoId) {
+      const { error } = await supabaseClient.from('compras').update(payload).eq('id', compraEditandoId).eq('estado', 'borrador');
+      if (error) throw error;
+    } else {
+      const { data, error } = await supabaseClient.from('compras').insert(payload).select('id').single();
+      if (error) throw error;
+      compraEditandoId = data.id;
+    }
+
+    const { error: deleteError } = await supabaseClient.from('compra_items').delete().eq('compra_id', compraEditandoId);
+    if (deleteError) throw deleteError;
+
+    const filas = resultado.calc.map(function (row) {
+      const linea = row.linea;
+      const desc = linea.es_producto_nuevo
+        ? (linea.nuevo_nombre || linea.descripcion_factura)
+        : (linea.descripcion_factura || linea.productoNombre);
+      return {
+        compra_id: compraEditandoId,
+        descripcion_factura: desc || null,
+        producto_id: linea.es_producto_nuevo ? null : linea.producto_id,
+        variante_id: linea.es_producto_nuevo ? null : linea.variante_id,
+        es_producto_nuevo: !!linea.es_producto_nuevo,
+        nuevo_nombre: linea.es_producto_nuevo ? (linea.nuevo_nombre || null) : null,
+        nueva_marca: linea.es_producto_nuevo ? (linea.nueva_marca || null) : null,
+        nueva_categoria: linea.es_producto_nuevo ? (linea.nueva_categoria || null) : null,
+        nuevo_tono: linea.es_producto_nuevo ? (linea.nuevo_tono || 'Único') : (linea.tono || null),
+        nuevo_codigo_barra: linea.es_producto_nuevo ? (linea.nuevo_codigo_barra || null) : null,
+        cantidad: parseInt(linea.cantidad, 10),
+        costo_unitario_factura: parseFloat(linea.costo_unitario_factura),
+        costo_unitario_usd: row.costoUsd,
+        flete_unitario_usd: row.fleteUnit || 0,
+        costo_unitario_puesto: row.puesto,
+        precio_detal_sugerido: row.sugDetal,
+        precio_mayor_sugerido: row.sugMayor,
+        precio_gran_mayor_sugerido: row.sugGran,
+        precio_detal_aprobado: precioAprobado(linea, 'precio_detal_aprobado', row.sugDetal),
+        precio_mayor_aprobado: precioAprobado(linea, 'precio_mayor_aprobado', row.sugMayor),
+        precio_gran_mayor_aprobado: precioAprobado(linea, 'precio_gran_mayor_aprobado', row.sugGran),
+        actualizar_precios: linea.es_producto_nuevo ? true : !!linea.actualizar_precios
+      };
+    });
+
+    const { error: itemsError } = await supabaseClient.from('compra_items').insert(filas);
+    if (itemsError) throw itemsError;
+
+    document.getElementById('comprasBorradorLabel').textContent = 'Borrador #' + compraEditandoId;
+    return compraEditandoId;
+  }
+
+  async function cargarHistorialCompras() {
+    comprasHistorialEl.innerHTML = '<div class="empty-msg">Cargando historial...</div>';
+    const { data, error } = await supabaseClient
+      .from('compras')
+      .select('id, numero_factura, fecha, moneda, estado, creado_en, aplicado_en, flete_usd, otros_costos_usd, proveedores(nombre)')
+      .in('estado', ['borrador', 'aplicada'])
+      .order('creado_en', { ascending: false })
+      .limit(20);
+    if (error) {
+      comprasHistorialEl.innerHTML = '<div class="empty-msg">Error cargando historial: ' + escapeHtml(error.message) + '</div>';
+      return;
+    }
+    if (!data || !data.length) {
+      comprasHistorialEl.innerHTML = '<div class="empty-msg">Todavía no hay compras guardadas.</div>';
+      return;
+    }
+    comprasHistorialEl.innerHTML = '';
+    data.forEach(function (compra) {
+      const card = document.createElement('div');
+      card.className = 'compra-hist-card';
+      const proveedor = compra.proveedores ? compra.proveedores.nombre : 'Sin proveedor';
+      const estadoTxt = compra.estado === 'borrador' ? 'Borrador' : 'Aplicada';
+      card.innerHTML =
+        '<div class="cabecera">' +
+          '<div><strong>' + escapeHtml(proveedor) + '</strong>' +
+          '<div class="meta">#' + compra.id + (compra.numero_factura ? ' · Factura ' + escapeHtml(compra.numero_factura) : '') +
+          ' · ' + escapeHtml(compra.fecha || '') + ' · ' + escapeHtml(compra.moneda) + '</div></div>' +
+          '<div class="meta">' + estadoTxt + '</div>' +
+        '</div>' +
+        '<div class="compra-hist-acciones"></div>';
+      const acciones = card.querySelector('.compra-hist-acciones');
+      const abrirBtn = document.createElement('button');
+      abrirBtn.type = 'button';
+      abrirBtn.className = 'btn-ghost';
+      abrirBtn.textContent = compra.estado === 'borrador' ? 'Abrir' : 'Ver';
+      abrirBtn.addEventListener('click', function () { abrirCompra(compra.id); });
+      acciones.appendChild(abrirBtn);
+      if (compra.estado === 'borrador') {
+        const cancelarBtn = document.createElement('button');
+        cancelarBtn.type = 'button';
+        cancelarBtn.className = 'btn-ghost';
+        cancelarBtn.textContent = 'Anular';
+        cancelarBtn.addEventListener('click', function () { anularBorradorCompra(compra.id); });
+        acciones.appendChild(cancelarBtn);
+      }
+      comprasHistorialEl.appendChild(card);
+    });
+  }
+
+  async function anularBorradorCompra(compraId) {
+    if (!confirm('¿Anular este borrador? No se va a aplicar al inventario.')) return;
+    const { error } = await supabaseClient.from('compras').update({ estado: 'anulada' }).eq('id', compraId).eq('estado', 'borrador');
+    if (error) {
+      showComprasStatus('No se pudo anular: ' + error.message, 'error');
+      return;
+    }
+    if (compraEditandoId === compraId) await iniciarNuevaCompra();
+    await cargarHistorialCompras();
+    showComprasStatus('Borrador anulado.', 'ok');
+  }
+
+  async function cargarAlertasMargen() {
+    comprasAlertasEl.innerHTML = '<div class="empty-msg">Revisando márgenes...</div>';
+    await cargarDefaultsCompras();
+    const { data, error } = await supabaseClient
+      .from('productos')
+      .select('id, nombre, marca, costo_base, precio_detal, activo')
+      .eq('activo', true)
+      .limit(1000);
+    if (error) {
+      comprasAlertasEl.innerHTML = '<div class="empty-msg">Error cargando alertas: ' + escapeHtml(error.message) + '</div>';
+      return;
+    }
+
+    const objetivo = comprasDefaults.detal;
+    const alertas = (data || []).filter(function (p) {
+      if (p.costo_base == null || p.precio_detal == null) return false;
+      if (Number(p.costo_base) === Number(p.precio_detal)) return false;
+      if (Number(p.costo_base) <= 0) return false;
+      const margen = margenReinversion(p.precio_detal, comprasDefaults.colchon, p.costo_base);
+      return margen != null && (margen < 0 || margen < objetivo);
+    }).map(function (p) {
+      p._margen = margenReinversion(p.precio_detal, comprasDefaults.colchon, p.costo_base);
+      return p;
+    }).sort(function (a, b) { return a._margen - b._margen; });
+
+    if (!alertas.length) {
+      comprasAlertasEl.innerHTML = '<div class="empty-msg">No hay productos con costo real y margen de reinversión bajo o negativo.</div>';
+      return;
+    }
+
+    comprasAlertasEl.innerHTML = '';
+    alertas.slice(0, 25).forEach(function (p) {
+      const row = document.createElement('div');
+      row.className = 'compra-alerta-row';
+      row.innerHTML =
+        '<div class="info"><strong>' + escapeHtml(p.nombre) + '</strong>' +
+        '<div class="meta" style="font-size:12px; color:#6B5E5A;">Costo ' + formatoUsd(p.costo_base) +
+        ' · Detal ' + formatoUsd(p.precio_detal) + '</div></div>' +
+        badgeMargenHtml(p._margen, objetivo);
+      comprasAlertasEl.appendChild(row);
+    });
+  }
+
+  async function cargarSeccionCompras() {
+    try {
+      await cargarDefaultsCompras();
+      if (!comprasSeccionLista) {
+        await iniciarNuevaCompra();
+        comprasSeccionLista = true;
+      } else {
+        actualizarVisibilidadTasa();
+      }
+      await cargarHistorialCompras();
+      await cargarAlertasMargen();
+    } catch (err) {
+      showComprasStatus('No se pudo cargar Compras: ' + err.message, 'error');
+    }
+  }
+
+  document.getElementById('comprasNuevaBtn').addEventListener('click', function () {
+    iniciarNuevaCompra();
+  });
+  document.getElementById('comprasAgregarLineaBtn').addEventListener('click', function () {
+    comprasLineas.push(nuevaLineaCompra());
+    renderLineasCompra();
+  });
+  document.getElementById('comprasMarcarPreciosBtn').addEventListener('click', function () {
+    comprasLineas.forEach(function (l) { l.actualizar_precios = true; });
+    renderLineasCompra();
+  });
+  document.getElementById('comprasDesmarcarPreciosBtn').addEventListener('click', function () {
+    comprasLineas.forEach(function (l) { l.actualizar_precios = !!l.es_producto_nuevo; });
+    renderLineasCompra();
+  });
+
+  ['compraMoneda', 'compraTasa', 'compraFlete', 'compraOtros', 'compraProrrateo', 'compraColchon', 'compraMargenDetal', 'compraMargenMayor', 'compraMargenGranMayor'].forEach(function (id) {
+    document.getElementById(id).addEventListener('input', function () {
+      actualizarVisibilidadTasa();
+      actualizarCalculosEnDom();
+    });
+    document.getElementById(id).addEventListener('change', function () {
+      actualizarVisibilidadTasa();
+      actualizarCalculosEnDom();
+    });
+  });
+
+  const compraProveedorInput = document.getElementById('compraProveedor');
+  compraProveedorInput.addEventListener('input', function () {
+    renderProveedorLista(compraProveedorInput.value);
+  });
+  compraProveedorInput.addEventListener('focus', function () {
+    renderProveedorLista(compraProveedorInput.value);
+  });
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.compras-ac')) {
+      document.getElementById('compraProveedorLista').style.display = 'none';
+    }
+  });
+
+  document.getElementById('comprasGuardarBtn').addEventListener('click', async function () {
+    const btn = document.getElementById('comprasGuardarBtn');
+    btn.disabled = true;
+    showComprasStatus('Guardando borrador...', '');
+    try {
+      const id = await guardarBorradorCompra();
+      showComprasStatus('Borrador #' + id + ' guardado.', 'ok');
+      await cargarHistorialCompras();
+    } catch (err) {
+      showComprasStatus(err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('comprasAplicarBtn').addEventListener('click', async function () {
+    if (!confirm('¿Aplicar esta factura al inventario? Se sumará el stock y se actualizarán costos. Los precios solo cambian en las líneas marcadas.')) return;
+    const btn = document.getElementById('comprasAplicarBtn');
+    btn.disabled = true;
+    showComprasStatus('Guardando y aplicando...', '');
+    comprasApplyResumenEl.innerHTML = '';
+    try {
+      const id = await guardarBorradorCompra();
+      const { data, error } = await supabaseClient.rpc('aplicar_compra', { p_compra_id: id });
+      if (error) throw error;
+      const resumen = data || {};
+      const resumenHtml =
+        '<div class="compra-hist-card">' +
+          '<strong>Compra aplicada</strong>' +
+          '<div class="meta">Líneas: ' + (resumen.lineas || 0) +
+          ' · Unidades: ' + (resumen.unidades || 0) +
+          ' · Productos nuevos: ' + (resumen.productos_nuevos || 0) +
+          ' · Tonos nuevos: ' + (resumen.tonos_nuevos || 0) +
+          ' · Precios actualizados: ' + (resumen.lineas_con_precios_actualizados || 0) +
+          ' · Costo puesto: ' + formatoUsd(resumen.costo_total_puesto_usd) +
+          '</div>' +
+        '</div>';
+      await iniciarNuevaCompra();
+      comprasApplyResumenEl.innerHTML = resumenHtml;
+      showComprasStatus('La factura quedó aplicada al inventario.', 'ok');
+      await cargarHistorialCompras();
+      await cargarAlertasMargen();
+    } catch (err) {
+      showComprasStatus('No se pudo aplicar: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
 
   // --- Escáner de código de barra con la cámara (reutilizable) ---
   // Nota sobre el lector físico: no necesita nada de esto, funciona
