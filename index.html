@@ -4940,6 +4940,13 @@
     return null;
   }
 
+  function normalizarBusquedaFacturaIa(texto) {
+    return String(texto || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
   function normalizarLineaFacturaIa(item, index) {
     const accionRaw = String(item.accion || '').toLowerCase();
     const accion = (accionRaw === 'nuevo' || accionRaw === 'omitir' || accionRaw === 'reposicion')
@@ -5300,10 +5307,10 @@
   }
 
   function renderPickerFacturaIa(linea, lista, termino) {
-    const term = (termino || '').trim().toLowerCase();
+    const term = normalizarBusquedaFacturaIa((termino || '').trim());
     const matches = facturasIaCatalogo.filter(function (p) {
       if (!term) return true;
-      const haystack = [p.nombre, p.marca, p.codigo_barra, p.categoria].join(' ').toLowerCase();
+      const haystack = normalizarBusquedaFacturaIa([p.nombre, p.marca, p.codigo_barra, p.categoria].join(' '));
       return haystack.indexOf(term) !== -1;
     }).slice(0, 8);
 
