@@ -556,6 +556,109 @@
     }
     .compras-acciones button { min-width:100%; }
   }
+
+  /* --- Facturas IA: n8n draft review --- */
+  .nav-item { position:relative; }
+  .nav-badge {
+    margin-left:auto; min-width:20px; padding:1px 7px; border-radius:999px;
+    background:var(--gold); color:#3A2E12; font-size:11px; font-weight:700;
+    text-align:center; line-height:1.5;
+  }
+  .nav-item.active .nav-badge { background:#fff; color:var(--wine); }
+  .nav-badge[hidden] { display:none; }
+  #facturasIaForm { max-width:100%; }
+  #facturasIaForm h2 { margin-top:8px; }
+  .facturas-ia-toolbar {
+    display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:10px 0 12px;
+  }
+  .facturas-ia-toolbar .btn-ghost { width:auto; }
+  .facturas-ia-filtros { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 14px; }
+  .facturas-ia-filtro {
+    width:auto; padding:8px 12px; border-radius:999px; border:1.5px solid var(--line);
+    background:#fff; color:var(--ink); font-size:13px; font-weight:600;
+  }
+  .facturas-ia-filtro.activo { background:var(--wine); color:#fff; border-color:var(--wine); }
+  .factura-ia-card {
+    border:1.5px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px;
+    background:#fff; cursor:pointer;
+  }
+  .factura-ia-card:hover { border-color:var(--wine); }
+  .factura-ia-card .cabecera { display:flex; justify-content:space-between; gap:8px; align-items:flex-start; }
+  .factura-ia-card .meta { font-size:12px; color:#6B5E5A; margin-top:3px; line-height:1.45; }
+  .factura-ia-estado {
+    display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;
+    white-space:nowrap;
+  }
+  .factura-ia-estado.pendiente { background:#F3E9D8; color:#8A5A1E; }
+  .factura-ia-estado.aprobado { background:#DCEBDD; color:var(--ok); }
+  .factura-ia-estado.descartado { background:#F3DADA; color:var(--error); }
+  .factura-ia-meta-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0 16px;
+  }
+  .factura-ia-meta-card {
+    background:#FBF6F3; border:1px solid var(--line); border-radius:8px; padding:8px 10px; min-width:0;
+  }
+  .factura-ia-meta-card .k { font-size:11px; color:#6B5E5A; }
+  .factura-ia-meta-card .v { font-size:13px; font-weight:600; margin-top:2px; word-break:break-word; }
+  .factura-ia-linea {
+    border:1.5px solid var(--line); border-radius:10px; padding:12px;
+    margin-bottom:12px; background:#FBF6F3; max-width:100%;
+  }
+  .factura-ia-linea-head {
+    display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px;
+  }
+  .factura-ia-linea-head strong { font-size:14px; }
+  .factura-ia-match {
+    display:inline-block; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:600;
+  }
+  .factura-ia-match.existe { background:#DCEBDD; color:var(--ok); }
+  .factura-ia-match.posible { background:#F3E9D8; color:#8A5A1E; }
+  .factura-ia-match.nuevo { background:#E7E3F3; color:#4A3A78; }
+  .factura-ia-acciones-linea {
+    display:flex; flex-wrap:wrap; gap:8px; margin-bottom:8px;
+  }
+  .factura-ia-acciones-linea label {
+    display:flex; align-items:center; gap:6px; margin:0; font-size:13px; font-weight:500;
+  }
+  .factura-ia-acciones-linea input { width:auto; margin:0; }
+  .factura-ia-linea-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:0 10px;
+  }
+  .factura-ia-linea-grid .span-2 { grid-column:1 / -1; }
+  .factura-ia-precios {
+    display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:8px;
+  }
+  .factura-ia-picker { position:relative; }
+  .factura-ia-picker-list {
+    display:none; position:absolute; left:0; right:0; top:100%; z-index:8;
+    background:#fff; border:1.5px solid var(--line); border-radius:8px;
+    max-height:200px; overflow-y:auto; margin-top:4px;
+  }
+  .factura-ia-picker-item {
+    display:block; width:100%; text-align:left; background:none; border:none;
+    padding:9px 12px; font-size:13px; font-weight:500; color:var(--ink); border-radius:0;
+  }
+  .factura-ia-picker-item:hover { background:var(--bg); }
+  .factura-ia-vinculo { font-size:12px; color:#6B5E5A; margin-top:8px; line-height:1.45; }
+  .factura-ia-aviso { font-size:12px; color:#8A5A1E; margin-top:6px; }
+  .facturas-ia-botones { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .facturas-ia-botones button { flex:1; min-width:140px; padding:12px; width:auto; margin-top:0; }
+  .btn-descartar-factura { background:transparent; color:var(--error); border:1.5px solid var(--error); }
+  #facturasIaStatus, #facturasIaResumen { margin-top:10px; font-size:13px; }
+  #facturasIaStatus.error { color:var(--error); }
+  #facturasIaStatus.ok { color:var(--ok); }
+  #facturasIaForm[data-readonly="1"] input,
+  #facturasIaForm[data-readonly="1"] select,
+  #facturasIaForm[data-readonly="1"] textarea { pointer-events:none; opacity:.75; }
+  #facturasIaForm[data-readonly="1"] .factura-ia-picker-list { display:none !important; }
+  #facturasIaForm[data-readonly="1"] .facturas-ia-edit-only { display:none !important; }
+  @media (max-width:760px) {
+    .nav-badge { margin-left:6px; }
+    .factura-ia-meta-grid, .factura-ia-linea-grid, .factura-ia-precios {
+      grid-template-columns:1fr;
+    }
+    .facturas-ia-botones button { min-width:100%; }
+  }
 </style>
 </head>
 <body>
@@ -613,6 +716,7 @@
       <button type="button" class="nav-item" data-seccion="clienteForm">👤 Clientes</button>
       <button type="button" class="nav-item" data-seccion="pedidosForm">📦 Pedidos</button>
       <button type="button" class="nav-item" data-seccion="comprasForm">🧾 Compras</button>
+      <button type="button" class="nav-item" data-seccion="facturasIaForm">🤖 Facturas IA <span class="nav-badge" id="facturasIaBadge" hidden>0</span></button>
       <button type="button" class="nav-item" data-seccion="analiticaForm">📊 Analítica</button>
       <button type="button" class="nav-item" data-seccion="productoForm">➕ Nuevo producto</button>
       <button type="button" class="nav-item" data-seccion="editProductoForm">✏️ Editar producto</button>
@@ -1033,6 +1137,41 @@
       <div id="comprasAlertasMargen"></div>
     </div>
 
+    <div class="producto-form" id="facturasIaForm" style="display:none;">
+      <div id="facturasIaListaVista">
+        <h2>Facturas IA</h2>
+        <p class="sub" style="margin:0 0 10px;">Revisa los borradores que n8n guarda en Supabase. Puedes corregir coincidencias, guardar cambios y cargar el inventario cuando la factura esté lista.</p>
+        <div class="facturas-ia-toolbar">
+          <button type="button" class="btn-ghost" id="facturasIaRefrescarBtn">Actualizar lista</button>
+        </div>
+        <div class="facturas-ia-filtros" id="facturasIaFiltros">
+          <button type="button" class="facturas-ia-filtro activo" data-estado="pendiente">Pendientes</button>
+          <button type="button" class="facturas-ia-filtro" data-estado="aprobado">Aprobados</button>
+          <button type="button" class="facturas-ia-filtro" data-estado="descartado">Descartados</button>
+        </div>
+        <div id="facturasIaLista"></div>
+      </div>
+
+      <div id="facturasIaEditorVista" style="display:none;">
+        <div class="facturas-ia-toolbar">
+          <button type="button" class="btn-ghost" id="facturasIaVolverBtn">Volver a la lista</button>
+          <span class="compras-borrador-label" id="facturasIaEditorLabel">Borrador</span>
+        </div>
+        <h2>Revisión de factura</h2>
+        <div class="factura-ia-meta-grid" id="facturasIaMeta"></div>
+        <h2 style="margin-top:8px;">Líneas de la factura</h2>
+        <p class="sub" style="margin:0 0 8px;">Confirma si cada línea es una reposición, un producto nuevo o se omite. En reposición, verifica el producto vinculado y su precio detal actual.</p>
+        <div id="facturasIaLineas"></div>
+        <div class="facturas-ia-botones facturas-ia-edit-only">
+          <button type="button" class="btn-confirm" id="facturasIaGuardarBtn" style="margin-top:0;">Guardar borrador</button>
+          <button type="button" class="btn-aplicar-compra" id="facturasIaAprobarBtn">Aprobar y cargar al inventario</button>
+          <button type="button" class="btn-descartar-factura" id="facturasIaDescartarBtn">Descartar borrador</button>
+        </div>
+        <p id="facturasIaStatus"></p>
+        <div id="facturasIaResumen"></div>
+      </div>
+    </div>
+
     <div id="ventaForm">
       <div class="search-box" style="display:flex; gap:8px; align-items:center;">
         <input type="text" id="searchInput" placeholder="Buscar por nombre, marca o código..." style="flex:1;" />
@@ -1166,10 +1305,11 @@
     recoveryView.style.display = 'none';
     panelView.style.display = 'flex';
     whoEmail.textContent = user.email;
+    iniciarBadgeFacturasIa();
   }
 
   // --- Navegación del panel: una sola sección visible a la vez ---
-  const SECCIONES_PANEL = ['ventaForm', 'clienteForm', 'pedidosForm', 'comprasForm', 'analiticaForm', 'productoForm', 'editProductoForm', 'configForm'];
+  const SECCIONES_PANEL = ['ventaForm', 'clienteForm', 'pedidosForm', 'comprasForm', 'facturasIaForm', 'analiticaForm', 'productoForm', 'editProductoForm', 'configForm'];
 
   function mostrarSeccion(idSeccion) {
     SECCIONES_PANEL.forEach(function (id) {
@@ -1187,6 +1327,7 @@
     if (idSeccion === 'clienteForm') limpiarSeccionClientes();
     if (idSeccion === 'editProductoForm') limpiarSeccionEditarProducto();
     if (idSeccion === 'comprasForm') cargarSeccionCompras();
+    if (idSeccion === 'facturasIaForm') cargarSeccionFacturasIa();
   }
 
   document.querySelectorAll('.nav-item[data-seccion]').forEach(function (btn) {
@@ -1310,6 +1451,7 @@
 
   logoutBtn.addEventListener('click', async function () {
     if (supabaseClient) await supabaseClient.auth.signOut();
+    detenerBadgeFacturasIa();
     cart = [];
     renderCart();
     showLoginView();
@@ -4719,6 +4861,649 @@
       await cargarAlertasMargen();
     } catch (err) {
       showComprasStatus('No se pudo aplicar: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  // --- Facturas IA: review n8n drafts before posting inventory ---
+  let facturasIaFiltro = 'pendiente';
+  let facturasIaBorradores = [];
+  let facturasIaActual = null;
+  let facturasIaLineas = [];
+  let facturasIaCatalogo = [];
+  let facturasIaCategorias = [];
+  let facturasIaBadgeTimer = null;
+  let facturasIaSoloLectura = false;
+
+  const facturasIaListaEl = document.getElementById('facturasIaLista');
+  const facturasIaLineasEl = document.getElementById('facturasIaLineas');
+  const facturasIaStatusEl = document.getElementById('facturasIaStatus');
+  const facturasIaResumenEl = document.getElementById('facturasIaResumen');
+
+  function showFacturasIaStatus(msg, type) {
+    facturasIaStatusEl.textContent = msg || '';
+    facturasIaStatusEl.className = type || '';
+  }
+
+  function etiquetaEstadoFacturaIa(estado) {
+    if (estado === 'aprobado') return 'Aprobado';
+    if (estado === 'descartado') return 'Descartado';
+    return 'Pendiente';
+  }
+
+  function etiquetaAccionFacturaIa(accion) {
+    if (accion === 'nuevo') return 'Producto nuevo';
+    if (accion === 'omitir') return 'Omitir';
+    return 'Reposición';
+  }
+
+  function etiquetaMatchFacturaIa(estado) {
+    if (estado === 'EXISTE_EAN') return { clase: 'existe', texto: 'Coincide por código' };
+    if (estado === 'POSIBLE_EXISTENTE') return { clase: 'posible', texto: 'Posible coincidencia' };
+    return { clase: 'nuevo', texto: 'Sin coincidencia clara' };
+  }
+
+  function itemsDeBorrador(borrador) {
+    if (!borrador) return [];
+    if (Array.isArray(borrador.items)) return borrador.items;
+    if (typeof borrador.items === 'string') {
+      try {
+        const parsed = JSON.parse(borrador.items);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (err) {
+        return [];
+      }
+    }
+    return [];
+  }
+
+  function contarUnidadesBorrador(items) {
+    return (items || []).reduce(function (sum, item) {
+      if ((item.accion || '') === 'omitir') return sum;
+      return sum + Math.max(0, parseInt(item.total_unidades, 10) || 0);
+    }, 0);
+  }
+
+  function precioInicialFacturaIa(item, campo, sugerido) {
+    if (item[campo] != null && item[campo] !== '') return item[campo];
+    if (item[sugerido] != null && item[sugerido] !== '') return item[sugerido];
+    return '';
+  }
+
+  function productoCatalogoPorId(productoId) {
+    if (productoId == null || productoId === '') return null;
+    const id = Number(productoId);
+    for (let i = 0; i < facturasIaCatalogo.length; i++) {
+      if (Number(facturasIaCatalogo[i].id) === id) return facturasIaCatalogo[i];
+    }
+    return null;
+  }
+
+  function normalizarLineaFacturaIa(item, index) {
+    const accionRaw = String(item.accion || '').toLowerCase();
+    const accion = (accionRaw === 'nuevo' || accionRaw === 'omitir' || accionRaw === 'reposicion')
+      ? accionRaw
+      : (item.producto_id_existente ? 'reposicion' : 'nuevo');
+    const producto = productoCatalogoPorId(item.producto_id_existente);
+    return {
+      localId: index + 1,
+      original: item,
+      accion: accion,
+      actualizar_precios: item.actualizar_precios !== false,
+      estado_inventario: item.estado_inventario || (accion === 'nuevo' ? 'NUEVO' : 'POSIBLE_EXISTENTE'),
+      producto_id_existente: item.producto_id_existente != null ? Number(item.producto_id_existente) : null,
+      nombre_existente: producto ? producto.nombre : (item.nombre_existente || ''),
+      precio_detal_actual: producto ? producto.precio_detal : (item.precio_detal_actual != null ? item.precio_detal_actual : null),
+      codigo_barras: item.codigo_barras || '',
+      nombre_limpio: item.nombre_limpio || item.nombre_original || '',
+      nombre_original: item.nombre_original || item.nombre_limpio || '',
+      marca: item.marca || (producto ? (producto.marca || '') : ''),
+      categoria: item.categoria || (producto ? (producto.categoria || '') : ''),
+      unidad_facturada: item.unidad_facturada || '',
+      cantidad_facturada: item.cantidad_facturada,
+      unidades_por_empaque: item.unidades_por_empaque,
+      total_unidades: item.total_unidades != null ? item.total_unidades : '',
+      costo_unitario_usd: item.costo_unitario_usd != null ? item.costo_unitario_usd : '',
+      precio_detal: precioInicialFacturaIa(item, 'precio_detal', 'precio_detal_sugerido'),
+      precio_mayor: precioInicialFacturaIa(item, 'precio_mayor', 'precio_mayor_sugerido'),
+      precio_gran_mayor: precioInicialFacturaIa(item, 'precio_gran_mayor', 'precio_gran_mayor_sugerido'),
+      busqueda: producto ? producto.nombre : (item.nombre_existente || '')
+    };
+  }
+
+  function serializarLineasFacturaIa() {
+    return facturasIaLineas.map(function (linea) {
+      const base = Object.assign({}, linea.original || {});
+      base.accion = linea.accion;
+      base.actualizar_precios = !!linea.actualizar_precios;
+      base.estado_inventario = linea.estado_inventario;
+      base.producto_id_existente = linea.accion === 'reposicion' ? linea.producto_id_existente : null;
+      base.nombre_existente = linea.accion === 'reposicion' ? (linea.nombre_existente || null) : null;
+      base.precio_detal_actual = linea.precio_detal_actual;
+      base.codigo_barras = (linea.codigo_barras || '').trim() || null;
+      base.nombre_limpio = (linea.nombre_limpio || '').trim();
+      base.nombre_original = linea.nombre_original || base.nombre_limpio;
+      base.marca = (linea.marca || '').trim() || null;
+      base.categoria = (linea.categoria || '').trim() || null;
+      base.total_unidades = Math.max(0, parseInt(linea.total_unidades, 10) || 0);
+      base.costo_unitario_usd = numOr(linea.costo_unitario_usd, 0);
+      base.precio_detal = numOr(linea.precio_detal, numOr(base.precio_detal_sugerido, 0));
+      base.precio_mayor = numOr(linea.precio_mayor, numOr(base.precio_mayor_sugerido, base.precio_detal));
+      base.precio_gran_mayor = numOr(linea.precio_gran_mayor, numOr(base.precio_gran_mayor_sugerido, base.precio_mayor));
+      return base;
+    });
+  }
+
+  function resumenAccionesFacturaIa() {
+    const resumen = { reposiciones: 0, nuevos: 0, omitidas: 0, unidades: 0 };
+    facturasIaLineas.forEach(function (linea) {
+      const unidades = Math.max(0, parseInt(linea.total_unidades, 10) || 0);
+      if (linea.accion === 'omitir' || unidades <= 0) {
+        resumen.omitidas += 1;
+        return;
+      }
+      if (linea.accion === 'nuevo') resumen.nuevos += 1;
+      else resumen.reposiciones += 1;
+      resumen.unidades += unidades;
+    });
+    return resumen;
+  }
+
+  function validarFacturaIaParaAprobar() {
+    if (!facturasIaLineas.length) return 'Esta factura no tiene líneas para revisar.';
+    for (let i = 0; i < facturasIaLineas.length; i++) {
+      const linea = facturasIaLineas[i];
+      const n = i + 1;
+      if (linea.accion === 'omitir') continue;
+      const unidades = parseInt(linea.total_unidades, 10);
+      if (!unidades || unidades <= 0) return 'La línea ' + n + ' necesita unidades mayores a 0, o márcala como Omitir.';
+      const costo = parseFloat(linea.costo_unitario_usd);
+      if (isNaN(costo) || costo < 0) return 'La línea ' + n + ' necesita un costo unitario válido.';
+      if (linea.accion === 'reposicion' && !linea.producto_id_existente) {
+        return 'La línea ' + n + ' es una reposición y necesita un producto del inventario.';
+      }
+      if (linea.accion === 'nuevo' && !(linea.nombre_limpio || '').trim()) {
+        return 'La línea ' + n + ' es un producto nuevo y necesita nombre.';
+      }
+    }
+    return null;
+  }
+
+  async function actualizarBadgeFacturasIa() {
+    const badge = document.getElementById('facturasIaBadge');
+    if (!badge || !supabaseClient) return;
+    const { count, error } = await supabaseClient
+      .from('facturas_borrador')
+      .select('id', { count: 'exact', head: true })
+      .eq('estado', 'pendiente');
+    if (error) return;
+    const total = count || 0;
+    badge.textContent = String(total);
+    badge.hidden = total <= 0;
+  }
+
+  function iniciarBadgeFacturasIa() {
+    actualizarBadgeFacturasIa();
+    if (facturasIaBadgeTimer) clearInterval(facturasIaBadgeTimer);
+    facturasIaBadgeTimer = setInterval(actualizarBadgeFacturasIa, 30000);
+  }
+
+  function detenerBadgeFacturasIa() {
+    if (facturasIaBadgeTimer) {
+      clearInterval(facturasIaBadgeTimer);
+      facturasIaBadgeTimer = null;
+    }
+    const badge = document.getElementById('facturasIaBadge');
+    if (badge) {
+      badge.hidden = true;
+      badge.textContent = '0';
+    }
+  }
+
+  async function cargarCatalogoFacturasIa() {
+    const { data, error } = await supabaseClient
+      .from('productos')
+      .select('id, nombre, marca, categoria, precio_detal, precio_mayor, precio_gran_mayor, codigo_barra, activo')
+      .order('nombre')
+      .limit(2000);
+    if (error) throw error;
+    facturasIaCatalogo = data || [];
+    const cats = {};
+    facturasIaCatalogo.forEach(function (p) {
+      if (p.categoria) cats[p.categoria] = true;
+    });
+    facturasIaCategorias = Object.keys(cats).sort(function (a, b) {
+      return a.localeCompare(b, 'es');
+    });
+  }
+
+  function mostrarListaFacturasIa() {
+    document.getElementById('facturasIaListaVista').style.display = 'block';
+    document.getElementById('facturasIaEditorVista').style.display = 'none';
+    facturasIaActual = null;
+    facturasIaLineas = [];
+    facturasIaSoloLectura = false;
+    document.getElementById('facturasIaForm').setAttribute('data-readonly', '0');
+  }
+
+  function renderFiltrosFacturasIa() {
+    document.querySelectorAll('#facturasIaFiltros .facturas-ia-filtro').forEach(function (btn) {
+      btn.classList.toggle('activo', btn.getAttribute('data-estado') === facturasIaFiltro);
+    });
+  }
+
+  function renderListaFacturasIa() {
+    renderFiltrosFacturasIa();
+    if (!facturasIaBorradores.length) {
+      const vacio = facturasIaFiltro === 'pendiente'
+        ? 'No hay facturas pendientes de revisión.'
+        : (facturasIaFiltro === 'aprobado' ? 'Todavía no hay facturas aprobadas.' : 'No hay facturas descartadas.');
+      facturasIaListaEl.innerHTML = '<div class="empty-msg">' + vacio + '</div>';
+      return;
+    }
+
+    facturasIaListaEl.innerHTML = '';
+    facturasIaBorradores.forEach(function (borrador) {
+      const items = itemsDeBorrador(borrador);
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'factura-ia-card';
+      card.style.width = '100%';
+      card.style.textAlign = 'left';
+      card.innerHTML =
+        '<div class="cabecera">' +
+          '<div><strong>' + escapeHtml(borrador.proveedor || 'Sin proveedor') + '</strong>' +
+          '<div class="meta">Factura ' + escapeHtml(borrador.numero_factura || 'sin número') +
+          ' · ' + escapeHtml(borrador.fecha_factura || 'sin fecha') +
+          ' · Total ' + formatoUsd(borrador.total_factura_usd) +
+          ' · Flete ' + formatoUsd(borrador.flete_usd) + '</div>' +
+          '<div class="meta">BCV ' + (borrador.tasa_bcv != null ? escapeHtml(borrador.tasa_bcv) : 'n/d') +
+          ' · Colchón ' + (borrador.colchon_pct != null ? escapeHtml(borrador.colchon_pct) + '%' : 'n/d') +
+          ' · Márgenes ' +
+          (borrador.margen_detal_pct != null ? escapeHtml(borrador.margen_detal_pct) : 'n/d') + '% / ' +
+          (borrador.margen_mayor_pct != null ? escapeHtml(borrador.margen_mayor_pct) : 'n/d') + '% / ' +
+          (borrador.margen_gran_mayor_pct != null ? escapeHtml(borrador.margen_gran_mayor_pct) : 'n/d') + '%</div>' +
+          '<div class="meta">' + items.length + ' línea' + (items.length === 1 ? '' : 's') +
+          ' · ' + contarUnidadesBorrador(items) + ' unidad' + (contarUnidadesBorrador(items) === 1 ? '' : 'es') + '</div></div>' +
+          '<span class="factura-ia-estado ' + escapeHtml(borrador.estado) + '">' + etiquetaEstadoFacturaIa(borrador.estado) + '</span>' +
+        '</div>';
+      card.addEventListener('click', function () { abrirFacturaIa(borrador.id); });
+      facturasIaListaEl.appendChild(card);
+    });
+  }
+
+  async function cargarListaFacturasIa() {
+    facturasIaListaEl.innerHTML = '<div class="empty-msg">Cargando facturas...</div>';
+    const { data, error } = await supabaseClient
+      .from('facturas_borrador')
+      .select('*')
+      .eq('estado', facturasIaFiltro)
+      .order('creado_en', { ascending: false });
+    if (error) {
+      facturasIaListaEl.innerHTML = '<div class="empty-msg">Error cargando facturas: ' + escapeHtml(error.message) + '</div>';
+      return;
+    }
+    facturasIaBorradores = data || [];
+    renderListaFacturasIa();
+    await actualizarBadgeFacturasIa();
+  }
+
+  function metaCardHtml(label, value) {
+    return '<div class="factura-ia-meta-card"><div class="k">' + escapeHtml(label) + '</div><div class="v">' + escapeHtml(value) + '</div></div>';
+  }
+
+  function renderMetaFacturaIa(borrador) {
+    const meta = document.getElementById('facturasIaMeta');
+    meta.innerHTML =
+      metaCardHtml('Proveedor', borrador.proveedor || 'Sin proveedor') +
+      metaCardHtml('RIF', borrador.rif || 'n/d') +
+      metaCardHtml('Nro. factura', borrador.numero_factura || 'n/d') +
+      metaCardHtml('Fecha', borrador.fecha_factura || 'n/d') +
+      metaCardHtml('Total USD', formatoUsd(borrador.total_factura_usd)) +
+      metaCardHtml('Flete USD', formatoUsd(borrador.flete_usd)) +
+      metaCardHtml('Tasa BCV', borrador.tasa_bcv != null ? String(borrador.tasa_bcv) : 'n/d') +
+      metaCardHtml('Tasa Binance P2P', borrador.tasa_binance_p2p != null ? String(borrador.tasa_binance_p2p) : 'n/d') +
+      metaCardHtml('Colchón', borrador.colchon_pct != null ? borrador.colchon_pct + '%' : 'n/d') +
+      metaCardHtml('Margen detal', borrador.margen_detal_pct != null ? borrador.margen_detal_pct + '%' : 'n/d') +
+      metaCardHtml('Margen mayor', borrador.margen_mayor_pct != null ? borrador.margen_mayor_pct + '%' : 'n/d') +
+      metaCardHtml('Margen gran mayor', borrador.margen_gran_mayor_pct != null ? borrador.margen_gran_mayor_pct + '%' : 'n/d') +
+      metaCardHtml('Archivo', borrador.archivo_nombre || 'n/d') +
+      metaCardHtml('Moneda original', borrador.moneda_original || 'USD') +
+      (borrador.notas ? metaCardHtml('Notas', borrador.notas) : '');
+  }
+
+  function opcionesCategoriaHtml(valorActual) {
+    const actual = (valorActual || '').trim();
+    let html = '<option value="">Sin categoría</option>';
+    let incluida = !actual;
+    facturasIaCategorias.forEach(function (cat) {
+      const selected = cat === actual ? ' selected' : '';
+      if (cat === actual) incluida = true;
+      html += '<option value="' + escapeHtml(cat) + '"' + selected + '>' + escapeHtml(cat) + '</option>';
+    });
+    if (!incluida) {
+      html += '<option value="' + escapeHtml(actual) + '" selected>' + escapeHtml(actual) + '</option>';
+    }
+    return html;
+  }
+
+  function renderLineasFacturaIa() {
+    facturasIaLineasEl.innerHTML = '';
+    if (!facturasIaLineas.length) {
+      facturasIaLineasEl.innerHTML = '<div class="empty-msg">Esta factura no tiene líneas.</div>';
+      return;
+    }
+
+    facturasIaLineas.forEach(function (linea, index) {
+      const card = document.createElement('div');
+      card.className = 'factura-ia-linea';
+      card.dataset.localId = String(linea.localId);
+      const match = etiquetaMatchFacturaIa(linea.estado_inventario);
+      const titulo = linea.nombre_limpio || linea.nombre_original || ('Línea ' + (index + 1));
+      const vinculo = linea.producto_id_existente
+        ? ('Producto vinculado: ' + (linea.nombre_existente || ('#' + linea.producto_id_existente)) +
+          ' · Detal actual ' + formatoUsd(linea.precio_detal_actual))
+        : 'Ningún producto del inventario está vinculado.';
+
+      card.innerHTML =
+        '<div class="factura-ia-linea-head">' +
+          '<div><strong>' + escapeHtml(titulo) + '</strong>' +
+          '<div class="meta" style="font-size:12px; color:#6B5E5A; margin-top:2px;">Factura: ' +
+          escapeHtml(linea.nombre_original || titulo) +
+          (linea.unidad_facturada ? ' · ' + escapeHtml(linea.unidad_facturada) : '') +
+          (linea.cantidad_facturada != null ? ' · Cant. ' + escapeHtml(linea.cantidad_facturada) : '') +
+          (linea.unidades_por_empaque != null ? ' · ' + escapeHtml(linea.unidades_por_empaque) + ' por empaque' : '') +
+          '</div></div>' +
+          '<span class="factura-ia-match ' + match.clase + '">' + match.texto + '</span>' +
+        '</div>' +
+        '<div class="factura-ia-acciones-linea">' +
+          '<label><input type="radio" name="fia-accion-' + linea.localId + '" class="fia-accion" value="reposicion" ' + (linea.accion === 'reposicion' ? 'checked' : '') + ' /> Reposición</label>' +
+          '<label><input type="radio" name="fia-accion-' + linea.localId + '" class="fia-accion" value="nuevo" ' + (linea.accion === 'nuevo' ? 'checked' : '') + ' /> Producto nuevo</label>' +
+          '<label><input type="radio" name="fia-accion-' + linea.localId + '" class="fia-accion" value="omitir" ' + (linea.accion === 'omitir' ? 'checked' : '') + ' /> Omitir</label>' +
+        '</div>' +
+        '<div class="fia-bloque-reposicion" style="display:' + (linea.accion === 'reposicion' ? 'block' : 'none') + ';">' +
+          '<label>Buscar producto del inventario</label>' +
+          '<div class="factura-ia-picker">' +
+            '<input type="text" class="fia-buscar" placeholder="Nombre, marca o código" value="' + escapeHtml(linea.busqueda || '') + '" autocomplete="off" />' +
+            '<div class="factura-ia-picker-list"></div>' +
+          '</div>' +
+          '<div class="factura-ia-vinculo">' + escapeHtml(vinculo) + '</div>' +
+          (linea.estado_inventario === 'POSIBLE_EXISTENTE'
+            ? '<div class="factura-ia-aviso">La coincidencia automática es posible. Confirma que sea el producto y la presentación correctos.</div>'
+            : '') +
+        '</div>' +
+        '<div class="fia-bloque-nuevo" style="display:' + (linea.accion === 'nuevo' ? 'block' : 'none') + ';">' +
+          '<div class="factura-ia-linea-grid">' +
+            '<div class="span-2"><label>Nombre</label><input type="text" class="fia-nombre" value="' + escapeHtml(linea.nombre_limpio) + '" /></div>' +
+            '<div><label>Marca</label><input type="text" class="fia-marca" value="' + escapeHtml(linea.marca) + '" /></div>' +
+            '<div><label>Categoría</label><select class="fia-categoria">' + opcionesCategoriaHtml(linea.categoria) + '</select></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="factura-ia-linea-grid" style="margin-top:4px;">' +
+          '<div><label>Unidades a cargar</label><input type="number" min="0" step="1" class="fia-unidades" value="' + escapeHtml(linea.total_unidades) + '" /></div>' +
+          '<div><label>Código de barras</label><input type="text" class="fia-codigo" value="' + escapeHtml(linea.codigo_barras) + '" /></div>' +
+          '<div><label>Costo unitario USD</label><input type="number" min="0" step="0.01" class="fia-costo" value="' + escapeHtml(linea.costo_unitario_usd) + '" /></div>' +
+        '</div>' +
+        '<div class="factura-ia-precios">' +
+          '<div><label>Precio detal</label><input type="number" min="0" step="0.01" class="fia-detal" value="' + escapeHtml(linea.precio_detal) + '" /></div>' +
+          '<div><label>Precio mayor</label><input type="number" min="0" step="0.01" class="fia-mayor" value="' + escapeHtml(linea.precio_mayor) + '" /></div>' +
+          '<div><label>Precio gran mayor</label><input type="number" min="0" step="0.01" class="fia-gran" value="' + escapeHtml(linea.precio_gran_mayor) + '" /></div>' +
+        '</div>' +
+        '<label style="display:flex; align-items:center; gap:8px; margin-top:10px;">' +
+          '<input type="checkbox" class="fia-actualizar" style="width:auto; margin:0;" ' + (linea.actualizar_precios ? 'checked' : '') + ' />' +
+          'Actualizar precios' +
+        '</label>';
+
+      card.querySelectorAll('.fia-accion').forEach(function (radio) {
+        radio.addEventListener('change', function () {
+          if (!radio.checked) return;
+          linea.accion = radio.value;
+          if (linea.accion === 'nuevo' && !linea.nombre_limpio) {
+            linea.nombre_limpio = linea.nombre_original || '';
+          }
+          if (linea.accion !== 'omitir' && linea.actualizar_precios !== false) {
+            linea.actualizar_precios = true;
+          }
+          renderLineasFacturaIa();
+        });
+      });
+
+      const buscarInput = card.querySelector('.fia-buscar');
+      const lista = card.querySelector('.factura-ia-picker-list');
+      if (buscarInput && lista) {
+        buscarInput.addEventListener('input', function () {
+          linea.busqueda = buscarInput.value;
+          renderPickerFacturaIa(linea, lista, buscarInput.value);
+        });
+        buscarInput.addEventListener('focus', function () {
+          renderPickerFacturaIa(linea, lista, buscarInput.value);
+        });
+      }
+
+      const nombreInput = card.querySelector('.fia-nombre');
+      const marcaInput = card.querySelector('.fia-marca');
+      const categoriaInput = card.querySelector('.fia-categoria');
+      if (nombreInput) nombreInput.addEventListener('input', function (e) { linea.nombre_limpio = e.target.value; });
+      if (marcaInput) marcaInput.addEventListener('input', function (e) { linea.marca = e.target.value; });
+      if (categoriaInput) categoriaInput.addEventListener('change', function (e) { linea.categoria = e.target.value; });
+      card.querySelector('.fia-unidades').addEventListener('input', function (e) { linea.total_unidades = e.target.value; });
+      card.querySelector('.fia-codigo').addEventListener('input', function (e) { linea.codigo_barras = e.target.value; });
+      card.querySelector('.fia-costo').addEventListener('input', function (e) { linea.costo_unitario_usd = e.target.value; });
+      card.querySelector('.fia-detal').addEventListener('input', function (e) { linea.precio_detal = e.target.value; });
+      card.querySelector('.fia-mayor').addEventListener('input', function (e) { linea.precio_mayor = e.target.value; });
+      card.querySelector('.fia-gran').addEventListener('input', function (e) { linea.precio_gran_mayor = e.target.value; });
+      card.querySelector('.fia-actualizar').addEventListener('change', function (e) { linea.actualizar_precios = e.target.checked; });
+
+      facturasIaLineasEl.appendChild(card);
+    });
+  }
+
+  function renderPickerFacturaIa(linea, lista, termino) {
+    const term = (termino || '').trim().toLowerCase();
+    const matches = facturasIaCatalogo.filter(function (p) {
+      if (!term) return true;
+      const haystack = [p.nombre, p.marca, p.codigo_barra, p.categoria].join(' ').toLowerCase();
+      return haystack.indexOf(term) !== -1;
+    }).slice(0, 8);
+
+    if (!matches.length) {
+      lista.innerHTML = '<div class="empty-msg" style="padding:10px 12px;">Sin resultados.</div>';
+      lista.style.display = 'block';
+      return;
+    }
+
+    lista.innerHTML = '';
+    matches.forEach(function (prod) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'factura-ia-picker-item';
+      btn.innerHTML = escapeHtml(prod.nombre) +
+        '<div style="font-size:12px; color:#6B5E5A; font-weight:500;">' +
+        escapeHtml(prod.marca || 'Sin marca') + ' · Detal ' + formatoUsd(prod.precio_detal) +
+        (prod.codigo_barra ? ' · ' + escapeHtml(prod.codigo_barra) : '') + '</div>';
+      btn.addEventListener('click', function () {
+        linea.producto_id_existente = prod.id;
+        linea.nombre_existente = prod.nombre;
+        linea.precio_detal_actual = prod.precio_detal;
+        linea.busqueda = prod.nombre;
+        if (!linea.codigo_barras && prod.codigo_barra) linea.codigo_barras = prod.codigo_barra;
+        renderLineasFacturaIa();
+      });
+      lista.appendChild(btn);
+    });
+    lista.style.display = 'block';
+  }
+
+  async function abrirFacturaIa(borradorId) {
+    showFacturasIaStatus('Cargando factura...', '');
+    facturasIaResumenEl.innerHTML = '';
+    try {
+      if (!facturasIaCatalogo.length) await cargarCatalogoFacturasIa();
+      const { data, error } = await supabaseClient
+        .from('facturas_borrador')
+        .select('*')
+        .eq('id', borradorId)
+        .single();
+      if (error) throw error;
+
+      facturasIaActual = data;
+      facturasIaSoloLectura = data.estado !== 'pendiente';
+      document.getElementById('facturasIaForm').setAttribute('data-readonly', facturasIaSoloLectura ? '1' : '0');
+      document.getElementById('facturasIaListaVista').style.display = 'none';
+      document.getElementById('facturasIaEditorVista').style.display = 'block';
+      document.getElementById('facturasIaEditorLabel').textContent =
+        etiquetaEstadoFacturaIa(data.estado) + ' #' + data.id;
+      renderMetaFacturaIa(data);
+      facturasIaLineas = itemsDeBorrador(data).map(normalizarLineaFacturaIa);
+      renderLineasFacturaIa();
+      showFacturasIaStatus(
+        facturasIaSoloLectura
+          ? 'Esta factura ya no se puede editar.'
+          : 'Revisa las líneas y guarda o aprueba cuando esté lista.',
+        facturasIaSoloLectura ? '' : 'ok'
+      );
+    } catch (err) {
+      showFacturasIaStatus('No se pudo abrir la factura: ' + err.message, 'error');
+    }
+  }
+
+  async function guardarBorradorFacturaIa() {
+    if (!facturasIaActual || facturasIaSoloLectura) throw new Error('Esta factura no se puede editar.');
+    const items = serializarLineasFacturaIa();
+    const { error } = await supabaseClient
+      .from('facturas_borrador')
+      .update({ items: items, actualizado_en: new Date().toISOString() })
+      .eq('id', facturasIaActual.id)
+      .eq('estado', 'pendiente');
+    if (error) throw error;
+    facturasIaActual.items = items;
+  }
+
+  async function cargarSeccionFacturasIa() {
+    mostrarListaFacturasIa();
+    try {
+      await cargarCatalogoFacturasIa();
+      await cargarListaFacturasIa();
+    } catch (err) {
+      facturasIaListaEl.innerHTML = '<div class="empty-msg">No se pudo cargar Facturas IA: ' + escapeHtml(err.message) + '</div>';
+    }
+  }
+
+  document.querySelectorAll('#facturasIaFiltros .facturas-ia-filtro').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      facturasIaFiltro = btn.getAttribute('data-estado');
+      cargarListaFacturasIa();
+    });
+  });
+
+  document.getElementById('facturasIaRefrescarBtn').addEventListener('click', function () {
+    cargarListaFacturasIa();
+  });
+
+  document.getElementById('facturasIaVolverBtn').addEventListener('click', function () {
+    mostrarListaFacturasIa();
+    cargarListaFacturasIa();
+  });
+
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.factura-ia-picker')) {
+      document.querySelectorAll('.factura-ia-picker-list').forEach(function (lista) {
+        lista.style.display = 'none';
+      });
+    }
+  });
+
+  document.getElementById('facturasIaGuardarBtn').addEventListener('click', async function () {
+    const btn = document.getElementById('facturasIaGuardarBtn');
+    btn.disabled = true;
+    showFacturasIaStatus('Guardando borrador...', '');
+    try {
+      await guardarBorradorFacturaIa();
+      showFacturasIaStatus('Borrador guardado. El inventario no se modificó.', 'ok');
+      await actualizarBadgeFacturasIa();
+    } catch (err) {
+      showFacturasIaStatus('No se pudo guardar: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('facturasIaAprobarBtn').addEventListener('click', async function () {
+    const errorValidacion = validarFacturaIaParaAprobar();
+    if (errorValidacion) {
+      showFacturasIaStatus(errorValidacion, 'error');
+      return;
+    }
+    const resumen = resumenAccionesFacturaIa();
+    const confirmar = confirm(
+      'Vas a cargar esta factura al inventario.\n' +
+      'Reposiciones: ' + resumen.reposiciones + '\n' +
+      'Productos nuevos: ' + resumen.nuevos + '\n' +
+      'Líneas omitidas: ' + resumen.omitidas + '\n' +
+      'Unidades a sumar: ' + resumen.unidades + '\n\n' +
+      '¿Continuar?'
+    );
+    if (!confirmar) return;
+
+    const btn = document.getElementById('facturasIaAprobarBtn');
+    btn.disabled = true;
+    showFacturasIaStatus('Cargando la factura al inventario...', '');
+    facturasIaResumenEl.innerHTML = '';
+    try {
+      await guardarBorradorFacturaIa();
+      const items = serializarLineasFacturaIa();
+      const { data, error } = await supabaseClient.rpc('aplicar_factura_borrador', {
+        p_borrador_id: facturasIaActual.id,
+        p_items: items
+      });
+      if (error) throw error;
+      const resultado = data || {};
+      facturasIaResumenEl.innerHTML =
+        '<div class="compra-hist-card">' +
+          '<strong>Factura cargada al inventario</strong>' +
+          '<div class="meta">Reposiciones: ' + (resultado.reposiciones_aplicadas || 0) +
+          ' · Productos nuevos: ' + (resultado.productos_creados || 0) +
+          ' · Líneas omitidas: ' + (resultado.lineas_omitidas || 0) +
+          ' · Unidades agregadas: ' + (resultado.unidades_agregadas || 0) +
+          '</div>' +
+        '</div>';
+      showFacturasIaStatus('La factura quedó aprobada y cargada al inventario.', 'ok');
+      facturasIaCatalogo = [];
+      await cargarCatalogoFacturasIa();
+      await actualizarBadgeFacturasIa();
+      facturasIaActual.estado = 'aprobado';
+      facturasIaSoloLectura = true;
+      document.getElementById('facturasIaForm').setAttribute('data-readonly', '1');
+      document.getElementById('facturasIaEditorLabel').textContent = 'Aprobado #' + facturasIaActual.id;
+      renderLineasFacturaIa();
+    } catch (err) {
+      showFacturasIaStatus('No se pudo aprobar: ' + err.message, 'error');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById('facturasIaDescartarBtn').addEventListener('click', async function () {
+    if (!facturasIaActual || facturasIaSoloLectura) return;
+    if (!confirm('¿Descartar este borrador? No se va a cargar al inventario.')) return;
+    const btn = document.getElementById('facturasIaDescartarBtn');
+    btn.disabled = true;
+    showFacturasIaStatus('Descartando borrador...', '');
+    try {
+      const { error } = await supabaseClient
+        .from('facturas_borrador')
+        .update({ estado: 'descartado', actualizado_en: new Date().toISOString() })
+        .eq('id', facturasIaActual.id)
+        .eq('estado', 'pendiente');
+      if (error) throw error;
+      showFacturasIaStatus('Borrador descartado.', 'ok');
+      await actualizarBadgeFacturasIa();
+      mostrarListaFacturasIa();
+      facturasIaFiltro = 'descartado';
+      await cargarListaFacturasIa();
+    } catch (err) {
+      showFacturasIaStatus('No se pudo descartar: ' + err.message, 'error');
     } finally {
       btn.disabled = false;
     }
