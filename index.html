@@ -161,6 +161,94 @@
     .reels-acciones .btn-ghost, .reels-acciones .btn-confirm { min-width:100%; }
   }
 
+  /* --- Configuración: public storefront promotions --- */
+  .promos-card {
+    margin-top:24px; padding-top:18px; border-top:1px solid var(--line);
+  }
+  .promos-card h2 { margin-top:0; }
+  .promos-toggle-row {
+    display:flex; justify-content:space-between; align-items:center; gap:12px;
+    flex-wrap:wrap; margin-top:12px; padding:12px; background:#FBF6F3;
+    border:1.5px solid var(--line); border-radius:10px;
+  }
+  .producto-form .promos-switch {
+    display:flex; align-items:center; gap:10px; margin:0; cursor:pointer;
+    font-size:14px; font-weight:600;
+  }
+  .producto-form .promos-switch input {
+    position:absolute; opacity:0; width:1px; height:1px; margin:0; padding:0;
+    pointer-events:none;
+  }
+  .promos-switch-ui {
+    position:relative; width:46px; height:26px; border-radius:999px;
+    background:#CDBFBA; flex-shrink:0; transition:background-color .15s ease;
+  }
+  .promos-switch-ui::after {
+    content:''; position:absolute; top:3px; left:3px; width:20px; height:20px;
+    border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(42,33,31,.2);
+    transition:transform .15s ease;
+  }
+  .promos-switch input:checked + .promos-switch-ui { background:var(--ok); }
+  .promos-switch input:checked + .promos-switch-ui::after { transform:translateX(20px); }
+  .promos-switch input:focus-visible + .promos-switch-ui {
+    outline:2px solid var(--wine); outline-offset:2px;
+  }
+  .promos-switch input:disabled + .promos-switch-ui { opacity:.7; }
+  .promos-status-pill {
+    display:inline-block; padding:4px 10px; border-radius:999px;
+    font-size:12px; font-weight:600; background:#F3E6E3; color:#6B5E5A;
+  }
+  .promos-status-pill.visible { background:#E5F2EB; color:var(--ok); }
+  .promos-list { display:flex; flex-direction:column; gap:10px; margin-top:12px; }
+  .promo-slot {
+    background:#FBF6F3; border:1.5px solid var(--line); border-radius:10px; padding:12px;
+  }
+  .promo-slot-top {
+    display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:4px;
+  }
+  .promo-slot-label { font-size:13px; font-weight:600; }
+  .promo-slot-acciones { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .promo-mover-btn, .quitar-promo-btn {
+    background:transparent; border:none; font-size:12px; padding:2px 0;
+    width:auto; font-weight:600;
+  }
+  .promo-mover-btn { color:var(--wine); }
+  .promo-mover-btn:disabled { opacity:.4; }
+  .quitar-promo-btn { color:var(--error); }
+  .promo-slot label { margin-top:10px; }
+  .promo-slot input, .promo-slot textarea { margin-bottom:0; }
+  .promo-ayuda { font-size:12px; color:#8A7A74; margin:6px 0 0; line-height:1.35; }
+  .promo-imagen-row { display:flex; gap:8px; align-items:stretch; }
+  .promo-imagen-row input[type=url] { flex:1; min-width:0; }
+  .promo-subir-btn {
+    background:transparent; color:var(--wine); border:1.5px solid var(--wine);
+    padding:8px 12px; font-size:13px; width:auto; flex-shrink:0; white-space:nowrap;
+  }
+  .promo-subir-btn:hover { background:#F3E6E3; }
+  .promo-file-input { display:none; }
+  .promo-thumb-wrap { margin-top:8px; }
+  .promo-thumb-wrap[hidden] { display:none; }
+  .promo-thumb {
+    width:72px; height:72px; object-fit:cover; border-radius:8px;
+    border:1.5px solid var(--line); background:#fff;
+  }
+  .promos-empty {
+    font-size:13px; color:#8A7A74; padding:14px; text-align:center;
+    border:1.5px dashed var(--line); border-radius:10px; margin-top:12px;
+  }
+  .promos-acciones { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+  .promos-acciones .btn-ghost, .promos-acciones .btn-confirm {
+    width:auto; flex:1; min-width:140px; margin-top:0; padding:12px;
+  }
+  #promocionesStatus { margin-top:10px; font-size:13px; min-height:18px; }
+  #promocionesStatus.error { color:var(--error); }
+  #promocionesStatus.ok { color:var(--ok); }
+  @media (max-width:760px) {
+    .promos-acciones .btn-ghost, .promos-acciones .btn-confirm { min-width:100%; }
+    .promo-imagen-row { flex-direction:column; }
+    .promo-subir-btn { width:100%; }
+  }
+
   /* --- Panel --- */
   #panelView { display:none; }
   .btn-ghost { background:transparent; color:var(--wine); border:1.5px solid var(--wine); padding:8px 12px; font-size:13px; }
@@ -633,6 +721,31 @@
         </div>
         <a class="tema-tienda-link" href="https://canvasanew-droid.github.io/Tienda-publica/" target="_blank" rel="noopener noreferrer">Abrir la tienda pública</a>
         <p id="reelsStatus"></p>
+      </div>
+
+      <div class="promos-card" id="promocionesTiendaCard">
+        <h2>Promociones de la tienda pública</h2>
+        <p class="sub" style="margin:0 0 4px;">Arma hasta 6 ofertas o combos para la página de inicio. Activa el interruptor cuando quieras que la sección se vea en la tienda.</p>
+        <div class="promos-toggle-row">
+          <label class="promos-switch" for="promocionesActivasToggle">
+            <input type="checkbox" id="promocionesActivasToggle" />
+            <span class="promos-switch-ui" aria-hidden="true"></span>
+            <span>Mostrar promociones</span>
+          </label>
+          <span class="promos-status-pill" id="promocionesStatusPill">Oculta</span>
+        </div>
+        <label for="promocionesTitulo">Título de la sección</label>
+        <input type="text" id="promocionesTitulo" maxlength="80" placeholder="Promociones" />
+        <label for="promocionesSubtitulo">Subtítulo</label>
+        <input type="text" id="promocionesSubtitulo" maxlength="160" placeholder="Ofertas y combos especiales por tiempo limitado." />
+        <div class="promos-list" id="promocionesList"></div>
+        <p class="promos-empty" id="promocionesEmpty">Todavía no hay promociones. Agrega una o guarda la lista vacía.</p>
+        <div class="promos-acciones">
+          <button type="button" class="btn-ghost" id="agregarPromocionBtn">+ Agregar promoción</button>
+          <button type="button" class="btn-confirm" id="guardarPromocionesBtn">Guardar promociones</button>
+        </div>
+        <a class="tema-tienda-link" href="https://canvasanew-droid.github.io/Tienda-publica/" target="_blank" rel="noopener noreferrer">Abrir la tienda pública</a>
+        <p id="promocionesStatus"></p>
       </div>
 
       <form class="password-card" id="changePasswordForm" novalidate>
@@ -1923,6 +2036,7 @@
 
     await cargarTemaTienda();
     await cargarInstagramReels();
+    await cargarPromocionesTienda();
   }
 
   // --- Public storefront theme (config_tienda, single row id = 1) ---
@@ -2227,6 +2341,389 @@
 
   guardarReelsBtn.addEventListener('click', function () {
     guardarInstagramReels();
+  });
+
+  // --- Public storefront promotions (config_tienda, max 6 in the panel) ---
+  const PROMOCIONES_MAX = 6;
+  const PROMOCIONES_TITULO_DEFAULT = 'Promociones';
+  const PROMOCIONES_SUBTITULO_DEFAULT = 'Ofertas y combos especiales por tiempo limitado.';
+  const promocionesListEl = document.getElementById('promocionesList');
+  const promocionesEmptyEl = document.getElementById('promocionesEmpty');
+  const promocionesActivasToggle = document.getElementById('promocionesActivasToggle');
+  const promocionesStatusPill = document.getElementById('promocionesStatusPill');
+  const promocionesTituloInput = document.getElementById('promocionesTitulo');
+  const promocionesSubtituloInput = document.getElementById('promocionesSubtitulo');
+  const agregarPromocionBtn = document.getElementById('agregarPromocionBtn');
+  const guardarPromocionesBtn = document.getElementById('guardarPromocionesBtn');
+  const promocionesStatusEl = document.getElementById('promocionesStatus');
+  let promocionesGuardando = false;
+  let promocionesSubiendo = 0;
+
+  function showPromocionesStatus(msg, type) {
+    promocionesStatusEl.textContent = msg;
+    promocionesStatusEl.className = type || '';
+  }
+
+  function actualizarPillPromociones() {
+    const visible = promocionesActivasToggle.checked;
+    promocionesStatusPill.textContent = visible ? 'Visible en la tienda' : 'Oculta';
+    promocionesStatusPill.classList.toggle('visible', visible);
+  }
+
+  function promocionesOcupadas() {
+    return promocionesGuardando || promocionesSubiendo > 0;
+  }
+
+  function actualizarEstadoListaPromociones() {
+    const slots = promocionesListEl.querySelectorAll('.promo-slot');
+    const count = slots.length;
+    const ocupado = promocionesOcupadas();
+    promocionesEmptyEl.style.display = count === 0 ? 'block' : 'none';
+    agregarPromocionBtn.disabled = count >= PROMOCIONES_MAX || ocupado;
+    guardarPromocionesBtn.disabled = ocupado;
+    promocionesActivasToggle.disabled = ocupado;
+    promocionesTituloInput.disabled = ocupado;
+    promocionesSubtituloInput.disabled = ocupado;
+
+    slots.forEach(function (slot, i) {
+      slot.querySelector('.promo-slot-label').textContent = 'Promoción ' + (i + 1);
+      slot.querySelector('.promo-subir-btn-up').disabled = i === 0 || ocupado;
+      slot.querySelector('.promo-bajar-btn').disabled = i === count - 1 || ocupado;
+      slot.querySelector('.quitar-promo-btn').disabled = ocupado;
+      slot.querySelector('.promo-subir-btn').disabled = ocupado;
+      slot.querySelectorAll('input, textarea').forEach(function (field) {
+        if (field.classList.contains('promo-file-input')) return;
+        field.disabled = ocupado;
+      });
+    });
+  }
+
+  function esUrlHttp(valor) {
+    return /^https?:\/\//i.test(valor);
+  }
+
+  // Empty, internal hash (#mayor), or http(s) URL. Anything else is rejected.
+  function esEnlacePromocionValido(valor) {
+    if (!valor) return true;
+    if (valor.charAt(0) === '#') return valor.length > 1;
+    return esUrlHttp(valor);
+  }
+
+  function esImagenPromocionValida(valor) {
+    if (!valor) return true;
+    return esUrlHttp(valor);
+  }
+
+  function actualizarMiniaturaPromocion(slot) {
+    const url = slot.querySelector('.promo-imagen-input').value.trim();
+    const wrap = slot.querySelector('.promo-thumb-wrap');
+    const img = slot.querySelector('.promo-thumb');
+    if (url && esImagenPromocionValida(url)) {
+      img.src = url;
+      wrap.hidden = false;
+    } else {
+      img.removeAttribute('src');
+      wrap.hidden = true;
+    }
+  }
+
+  function extensionImagenPromocion(archivo) {
+    const nombre = String(archivo && archivo.name || '');
+    const match = nombre.match(/\.([A-Za-z0-9]{1,8})$/);
+    if (match) return match[1].toLowerCase();
+    const tipo = String(archivo && archivo.type || '').toLowerCase();
+    if (tipo === 'image/jpeg') return 'jpg';
+    if (tipo === 'image/png') return 'png';
+    if (tipo === 'image/webp') return 'webp';
+    if (tipo === 'image/gif') return 'gif';
+    return 'jpg';
+  }
+
+  function randomTokenPromocion() {
+    if (window.crypto && window.crypto.getRandomValues) {
+      const bytes = new Uint8Array(4);
+      window.crypto.getRandomValues(bytes);
+      return Array.from(bytes).map(function (b) {
+        return b.toString(16).padStart(2, '0');
+      }).join('');
+    }
+    return Math.random().toString(36).slice(2, 10);
+  }
+
+  function leerPromocionGuardada(entry) {
+    if (!entry || typeof entry !== 'object') {
+      return { titulo: '', badge: '', precio: '', descripcion: '', imagen_url: '', enlace: '' };
+    }
+    return {
+      titulo: String(entry.titulo || '').trim(),
+      badge: String(entry.badge || '').trim(),
+      precio: String(entry.precio || '').trim(),
+      descripcion: String(entry.descripcion || '').trim(),
+      imagen_url: String(entry.imagen_url || '').trim(),
+      enlace: String(entry.enlace || '').trim()
+    };
+  }
+
+  function crearSlotPromocion(item) {
+    const data = leerPromocionGuardada(item);
+    const slot = document.createElement('div');
+    slot.className = 'promo-slot';
+    slot.innerHTML =
+      '<div class="promo-slot-top">' +
+        '<span class="promo-slot-label">Promoción</span>' +
+        '<div class="promo-slot-acciones">' +
+          '<button type="button" class="promo-mover-btn promo-subir-btn-up">Subir</button>' +
+          '<button type="button" class="promo-mover-btn promo-bajar-btn">Bajar</button>' +
+          '<button type="button" class="quitar-promo-btn">Quitar</button>' +
+        '</div>' +
+      '</div>' +
+      '<label>Título</label>' +
+      '<input type="text" class="promo-titulo-input" maxlength="80" placeholder="Ej: Combo labiales" />' +
+      '<label>Etiqueta (opcional)</label>' +
+      '<input type="text" class="promo-badge-input" maxlength="24" placeholder="Ej: Oferta, 2x1, Combo" />' +
+      '<label>Precio o texto destacado (opcional)</label>' +
+      '<input type="text" class="promo-precio-input" maxlength="40" placeholder="Ej: $15,00" />' +
+      '<label>Descripción corta (opcional)</label>' +
+      '<textarea class="promo-descripcion-input" rows="2" maxlength="180" placeholder="Ej: Lleva 3 labiales y paga 2."></textarea>' +
+      '<label>Imagen (opcional)</label>' +
+      '<div class="promo-imagen-row">' +
+        '<input type="url" class="promo-imagen-input" inputmode="url" autocomplete="off" placeholder="https://..." />' +
+        '<button type="button" class="promo-subir-btn">Subir imagen</button>' +
+        '<input type="file" class="promo-file-input" accept="image/*" />' +
+      '</div>' +
+      '<div class="promo-thumb-wrap" hidden>' +
+        '<img class="promo-thumb" alt="Vista previa de la promoción" />' +
+      '</div>' +
+      '<label>Enlace (opcional)</label>' +
+      '<input type="text" class="promo-enlace-input" maxlength="300" placeholder="#mayor" />' +
+      '<p class="promo-ayuda">Ej. #mayor, #categoria/Labios o déjalo vacío para abrir WhatsApp</p>';
+
+    slot.querySelector('.promo-titulo-input').value = data.titulo;
+    slot.querySelector('.promo-badge-input').value = data.badge;
+    slot.querySelector('.promo-precio-input').value = data.precio;
+    slot.querySelector('.promo-descripcion-input').value = data.descripcion;
+    slot.querySelector('.promo-imagen-input').value = data.imagen_url;
+    slot.querySelector('.promo-enlace-input').value = data.enlace;
+    actualizarMiniaturaPromocion(slot);
+
+    slot.querySelector('.promo-imagen-input').addEventListener('input', function () {
+      actualizarMiniaturaPromocion(slot);
+    });
+
+    const fileInput = slot.querySelector('.promo-file-input');
+    slot.querySelector('.promo-subir-btn').addEventListener('click', function () {
+      if (promocionesOcupadas()) return;
+      fileInput.click();
+    });
+    fileInput.addEventListener('change', function () {
+      const archivo = fileInput.files && fileInput.files[0];
+      fileInput.value = '';
+      if (archivo) subirImagenPromocion(slot, archivo);
+    });
+
+    slot.querySelector('.quitar-promo-btn').addEventListener('click', function () {
+      slot.remove();
+      actualizarEstadoListaPromociones();
+      showPromocionesStatus('', '');
+    });
+
+    slot.querySelector('.promo-subir-btn-up').addEventListener('click', function () {
+      const prev = slot.previousElementSibling;
+      if (prev) promocionesListEl.insertBefore(slot, prev);
+      actualizarEstadoListaPromociones();
+    });
+
+    slot.querySelector('.promo-bajar-btn').addEventListener('click', function () {
+      const next = slot.nextElementSibling;
+      if (next) promocionesListEl.insertBefore(next, slot);
+      actualizarEstadoListaPromociones();
+    });
+
+    return slot;
+  }
+
+  function renderPromocionesTienda(items) {
+    promocionesListEl.innerHTML = '';
+    (items || []).slice(0, PROMOCIONES_MAX).forEach(function (item) {
+      promocionesListEl.appendChild(crearSlotPromocion(item));
+    });
+    actualizarEstadoListaPromociones();
+  }
+
+  function recogerPromocionesDelFormulario() {
+    const slots = promocionesListEl.querySelectorAll('.promo-slot');
+    const items = [];
+
+    for (let i = 0; i < slots.length; i++) {
+      const titulo = slots[i].querySelector('.promo-titulo-input').value.trim();
+      const badge = slots[i].querySelector('.promo-badge-input').value.trim();
+      const precio = slots[i].querySelector('.promo-precio-input').value.trim();
+      const descripcion = slots[i].querySelector('.promo-descripcion-input').value.trim();
+      const imagenUrl = slots[i].querySelector('.promo-imagen-input').value.trim();
+      const enlace = slots[i].querySelector('.promo-enlace-input').value.trim();
+
+      if (!titulo) {
+        return { error: 'Escribe el título de la promoción ' + (i + 1) + ' o quita esa fila.' };
+      }
+      if (!esImagenPromocionValida(imagenUrl)) {
+        return { error: 'La imagen de la promoción ' + (i + 1) + ' debe ser un enlace http o https, o quedar vacía.' };
+      }
+      if (!esEnlacePromocionValido(enlace)) {
+        return { error: 'El enlace de la promoción ' + (i + 1) + ' no es válido. Usa #mayor, #categoria/Labios, un enlace http o https, o déjalo vacío.' };
+      }
+
+      items.push({
+        titulo: titulo,
+        badge: badge,
+        precio: precio,
+        descripcion: descripcion,
+        imagen_url: imagenUrl,
+        enlace: enlace
+      });
+    }
+
+    if (items.length > PROMOCIONES_MAX) {
+      return { error: 'Puedes guardar hasta 6 promociones.' };
+    }
+    return { items: items };
+  }
+
+  async function subirImagenPromocion(slot, archivo) {
+    if (!archivo.type || archivo.type.indexOf('image/') !== 0) {
+      showPromocionesStatus('Elige un archivo de imagen.', 'error');
+      return;
+    }
+
+    promocionesSubiendo += 1;
+    actualizarEstadoListaPromociones();
+    showPromocionesStatus('Subiendo la imagen...', '');
+
+    try {
+      const ext = extensionImagenPromocion(archivo);
+      const filePath = 'promociones/' + Date.now() + '-' + randomTokenPromocion() + '.' + ext;
+      const uploadOptions = archivo.type ? { contentType: archivo.type } : undefined;
+      const { error: uploadError } = await supabaseClient
+        .storage.from('productos-fotos').upload(filePath, archivo, uploadOptions);
+      if (uploadError) throw uploadError;
+
+      const { data: urlData } = supabaseClient.storage.from('productos-fotos').getPublicUrl(filePath);
+      if (!urlData || !urlData.publicUrl) {
+        throw new Error('No se pudo obtener el enlace público de la imagen.');
+      }
+
+      slot.querySelector('.promo-imagen-input').value = urlData.publicUrl;
+      actualizarMiniaturaPromocion(slot);
+      showPromocionesStatus('Imagen subida. Recuerda guardar las promociones.', 'ok');
+    } catch (err) {
+      showPromocionesStatus('Error subiendo la imagen: ' + err.message, 'error');
+    } finally {
+      promocionesSubiendo = Math.max(0, promocionesSubiendo - 1);
+      actualizarEstadoListaPromociones();
+    }
+  }
+
+  async function cargarPromocionesTienda() {
+    showPromocionesStatus('Cargando las promociones...', '');
+    try {
+      const { data, error } = await supabaseClient
+        .from('config_tienda')
+        .select('promociones_activas, promociones_titulo, promociones_subtitulo, promociones')
+        .eq('id', 1)
+        .single();
+      if (error) throw error;
+
+      promocionesActivasToggle.checked = !!(data && data.promociones_activas);
+      promocionesTituloInput.value = (data && data.promociones_titulo) || PROMOCIONES_TITULO_DEFAULT;
+      promocionesSubtituloInput.value = (data && data.promociones_subtitulo) || PROMOCIONES_SUBTITULO_DEFAULT;
+      actualizarPillPromociones();
+
+      const stored = data && Array.isArray(data.promociones) ? data.promociones : [];
+      renderPromocionesTienda(stored);
+      showPromocionesStatus('', '');
+    } catch (err) {
+      promocionesActivasToggle.checked = false;
+      promocionesTituloInput.value = PROMOCIONES_TITULO_DEFAULT;
+      promocionesSubtituloInput.value = PROMOCIONES_SUBTITULO_DEFAULT;
+      actualizarPillPromociones();
+      renderPromocionesTienda([]);
+      showPromocionesStatus('Error cargando las promociones: ' + err.message, 'error');
+    }
+  }
+
+  async function guardarPromocionesTienda() {
+    if (promocionesOcupadas()) return;
+
+    const collected = recogerPromocionesDelFormulario();
+    if (collected.error) {
+      showPromocionesStatus(collected.error, 'error');
+      return;
+    }
+
+    const titulo = promocionesTituloInput.value.trim() || PROMOCIONES_TITULO_DEFAULT;
+    const subtitulo = promocionesSubtituloInput.value.trim() || PROMOCIONES_SUBTITULO_DEFAULT;
+    const activas = promocionesActivasToggle.checked;
+
+    promocionesGuardando = true;
+    actualizarEstadoListaPromociones();
+    showPromocionesStatus('Guardando las promociones...', '');
+
+    try {
+      const { data, error } = await supabaseClient
+        .from('config_tienda')
+        .update({
+          promociones_activas: activas,
+          promociones_titulo: titulo,
+          promociones_subtitulo: subtitulo,
+          promociones: collected.items,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', 1)
+        .select('promociones_activas, promociones_titulo, promociones_subtitulo, promociones')
+        .single();
+      if (error) throw error;
+      if (!data || !Array.isArray(data.promociones)) {
+        throw new Error('No se pudo confirmar las promociones guardadas.');
+      }
+
+      promocionesActivasToggle.checked = !!data.promociones_activas;
+      promocionesTituloInput.value = data.promociones_titulo || PROMOCIONES_TITULO_DEFAULT;
+      promocionesSubtituloInput.value = data.promociones_subtitulo || PROMOCIONES_SUBTITULO_DEFAULT;
+      actualizarPillPromociones();
+      renderPromocionesTienda(data.promociones);
+
+      if (data.promociones_activas) {
+        showPromocionesStatus('Promociones guardadas. Ábrelas en la tienda pública para verlas.', 'ok');
+      } else {
+        showPromocionesStatus('Promociones guardadas. La sección queda oculta en la tienda.', 'ok');
+      }
+    } catch (err) {
+      showPromocionesStatus('Error guardando las promociones: ' + err.message, 'error');
+    } finally {
+      promocionesGuardando = false;
+      actualizarEstadoListaPromociones();
+    }
+  }
+
+  promocionesActivasToggle.addEventListener('change', function () {
+    actualizarPillPromociones();
+    showPromocionesStatus('', '');
+  });
+
+  agregarPromocionBtn.addEventListener('click', function () {
+    const count = promocionesListEl.querySelectorAll('.promo-slot').length;
+    if (count >= PROMOCIONES_MAX) {
+      showPromocionesStatus('Puedes agregar hasta 6 promociones.', 'error');
+      return;
+    }
+    const slot = crearSlotPromocion({});
+    promocionesListEl.appendChild(slot);
+    actualizarEstadoListaPromociones();
+    showPromocionesStatus('', '');
+    slot.querySelector('.promo-titulo-input').focus();
+  });
+
+  guardarPromocionesBtn.addEventListener('click', function () {
+    guardarPromocionesTienda();
   });
 
   document.getElementById('guardarTasaBtn').addEventListener('click', async function () {
