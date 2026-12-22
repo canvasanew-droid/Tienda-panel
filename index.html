@@ -243,10 +243,61 @@
   #promocionesStatus { margin-top:10px; font-size:13px; min-height:18px; }
   #promocionesStatus.error { color:var(--error); }
   #promocionesStatus.ok { color:var(--ok); }
+  .promo-vinculo, .promo-sin-vinculo {
+    display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:8px 0 2px;
+  }
+  .promo-vinculo[hidden], .promo-sin-vinculo[hidden] { display:none; }
+  .promo-vinculo-badge {
+    display:inline-block; padding:3px 8px; border-radius:999px;
+    font-size:11px; font-weight:600; background:#E5F2EB; color:var(--ok);
+  }
+  .promo-desvincular-btn, .promo-cambiar-vinculo-btn, .promo-vincular-btn {
+    background:transparent; border:none; font-size:12px; padding:2px 0;
+    width:auto; font-weight:600; color:var(--wine);
+  }
+  .promo-desvincular-btn { color:var(--error); }
+  .promo-inventario-picker {
+    margin-top:12px; padding:12px; background:#fff;
+    border:1.5px solid var(--line); border-radius:10px;
+  }
+  .promo-inventario-picker[hidden] { display:none; }
+  .promo-inventario-picker-top {
+    display:flex; justify-content:space-between; align-items:center; gap:8px;
+  }
+  .promo-inventario-picker-top strong { font-size:13px; }
+  .promo-inventario-cerrar-btn {
+    background:transparent; border:none; font-size:12px; padding:2px 0;
+    width:auto; font-weight:600; color:var(--wine);
+  }
+  .promo-inventario-picker label { margin-top:10px; }
+  .promo-inventario-resultados {
+    display:flex; flex-direction:column; gap:8px; margin-top:10px;
+    max-height:280px; overflow-y:auto;
+  }
+  .promo-inventario-item {
+    display:flex; align-items:center; gap:10px;
+    background:#FBF6F3; border:1.5px solid var(--line); border-radius:10px; padding:8px 10px;
+  }
+  .promo-inventario-thumb, .promo-inventario-thumb-vacia {
+    width:48px; height:48px; border-radius:8px; flex-shrink:0;
+    border:1.5px solid var(--line); background:#fff; object-fit:cover;
+  }
+  .promo-inventario-info { flex:1; min-width:0; }
+  .promo-inventario-nombre {
+    font-size:13px; font-weight:600; line-height:1.3;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  }
+  .promo-inventario-meta { font-size:12px; color:#6B5E5A; margin-top:2px; }
+  .promo-inventario-agregar-btn {
+    background:var(--gold); color:#3A2E12; padding:8px 12px; font-size:13px;
+    width:auto; flex-shrink:0;
+  }
   @media (max-width:760px) {
     .promos-acciones .btn-ghost, .promos-acciones .btn-confirm { min-width:100%; }
     .promo-imagen-row { flex-direction:column; }
     .promo-subir-btn { width:100%; }
+    .promo-inventario-item { flex-wrap:wrap; }
+    .promo-inventario-agregar-btn { width:100%; }
   }
 
   /* --- Panel --- */
@@ -725,7 +776,7 @@
 
       <div class="promos-card" id="promocionesTiendaCard">
         <h2>Promociones de la tienda pública</h2>
-        <p class="sub" style="margin:0 0 4px;">Arma hasta 6 ofertas o combos para la página de inicio. Activa el interruptor cuando quieras que la sección se vea en la tienda.</p>
+        <p class="sub" style="margin:0 0 4px;">Arma hasta 6 ofertas o combos para la página de inicio. Puedes crearlas a mano o agregarlas desde el inventario. Activa el interruptor cuando quieras que la sección se vea en la tienda.</p>
         <div class="promos-toggle-row">
           <label class="promos-switch" for="promocionesActivasToggle">
             <input type="checkbox" id="promocionesActivasToggle" />
@@ -742,7 +793,19 @@
         <p class="promos-empty" id="promocionesEmpty">Todavía no hay promociones. Agrega una o guarda la lista vacía.</p>
         <div class="promos-acciones">
           <button type="button" class="btn-ghost" id="agregarPromocionBtn">+ Agregar promoción</button>
+          <button type="button" class="btn-ghost" id="agregarPromocionInventarioBtn">+ Agregar desde inventario</button>
           <button type="button" class="btn-confirm" id="guardarPromocionesBtn">Guardar promociones</button>
+        </div>
+        <div class="promo-inventario-picker" id="promoInventarioPicker" hidden>
+          <div class="promo-inventario-picker-top">
+            <strong id="promoInventarioPickerTitulo">Agregar desde inventario</strong>
+            <button type="button" class="promo-inventario-cerrar-btn" id="promoInventarioCerrarBtn">Cerrar</button>
+          </div>
+          <label for="promoInventarioBuscar">Buscar producto</label>
+          <input type="search" id="promoInventarioBuscar" maxlength="80" placeholder="Nombre, marca, categoría o código" autocomplete="off" />
+          <div class="promo-inventario-resultados" id="promoInventarioResultados">
+            <div class="empty-msg">Escribe para buscar un producto del inventario.</div>
+          </div>
         </div>
         <a class="tema-tienda-link" href="https://canvasanew-droid.github.io/Tienda-publica/" target="_blank" rel="noopener noreferrer">Abrir la tienda pública</a>
         <p id="promocionesStatus"></p>
@@ -2354,10 +2417,20 @@
   const promocionesTituloInput = document.getElementById('promocionesTitulo');
   const promocionesSubtituloInput = document.getElementById('promocionesSubtitulo');
   const agregarPromocionBtn = document.getElementById('agregarPromocionBtn');
+  const agregarPromocionInventarioBtn = document.getElementById('agregarPromocionInventarioBtn');
   const guardarPromocionesBtn = document.getElementById('guardarPromocionesBtn');
   const promocionesStatusEl = document.getElementById('promocionesStatus');
+  const promoInventarioPicker = document.getElementById('promoInventarioPicker');
+  const promoInventarioPickerTitulo = document.getElementById('promoInventarioPickerTitulo');
+  const promoInventarioCerrarBtn = document.getElementById('promoInventarioCerrarBtn');
+  const promoInventarioBuscar = document.getElementById('promoInventarioBuscar');
+  const promoInventarioResultados = document.getElementById('promoInventarioResultados');
   let promocionesGuardando = false;
   let promocionesSubiendo = 0;
+  let promocionesInventarioCache = null;
+  let promocionesInventarioCargando = null;
+  let promocionesPickerSlot = null;
+  let promocionesBusquedaTimer = null;
 
   function showPromocionesStatus(msg, type) {
     promocionesStatusEl.textContent = msg;
@@ -2380,10 +2453,16 @@
     const ocupado = promocionesOcupadas();
     promocionesEmptyEl.style.display = count === 0 ? 'block' : 'none';
     agregarPromocionBtn.disabled = count >= PROMOCIONES_MAX || ocupado;
+    agregarPromocionInventarioBtn.disabled = count >= PROMOCIONES_MAX || ocupado;
     guardarPromocionesBtn.disabled = ocupado;
     promocionesActivasToggle.disabled = ocupado;
     promocionesTituloInput.disabled = ocupado;
     promocionesSubtituloInput.disabled = ocupado;
+    promoInventarioBuscar.disabled = ocupado;
+    promoInventarioCerrarBtn.disabled = ocupado;
+    promoInventarioResultados.querySelectorAll('button').forEach(function (btn) {
+      btn.disabled = ocupado;
+    });
 
     slots.forEach(function (slot, i) {
       slot.querySelector('.promo-slot-label').textContent = 'Promoción ' + (i + 1);
@@ -2391,6 +2470,9 @@
       slot.querySelector('.promo-bajar-btn').disabled = i === count - 1 || ocupado;
       slot.querySelector('.quitar-promo-btn').disabled = ocupado;
       slot.querySelector('.promo-subir-btn').disabled = ocupado;
+      slot.querySelector('.promo-vincular-btn').disabled = ocupado;
+      slot.querySelector('.promo-cambiar-vinculo-btn').disabled = ocupado;
+      slot.querySelector('.promo-desvincular-btn').disabled = ocupado;
       slot.querySelectorAll('input, textarea').forEach(function (field) {
         if (field.classList.contains('promo-file-input')) return;
         field.disabled = ocupado;
@@ -2450,11 +2532,19 @@
     return Math.random().toString(36).slice(2, 10);
   }
 
+  function leerProductoIdPromocion(valor) {
+    if (valor == null || valor === '') return null;
+    const id = Number(valor);
+    if (!Number.isInteger(id) || id <= 0) return null;
+    return id;
+  }
+
   function leerPromocionGuardada(entry) {
     if (!entry || typeof entry !== 'object') {
-      return { titulo: '', badge: '', precio: '', descripcion: '', imagen_url: '', enlace: '' };
+      return { producto_id: null, titulo: '', badge: '', precio: '', descripcion: '', imagen_url: '', enlace: '' };
     }
     return {
+      producto_id: leerProductoIdPromocion(entry.producto_id),
       titulo: String(entry.titulo || '').trim(),
       badge: String(entry.badge || '').trim(),
       precio: String(entry.precio || '').trim(),
@@ -2462,6 +2552,61 @@
       imagen_url: String(entry.imagen_url || '').trim(),
       enlace: String(entry.enlace || '').trim()
     };
+  }
+
+  function recortarTextoPromocion(valor, maximo) {
+    const texto = String(valor || '').trim();
+    if (texto.length <= maximo) return texto;
+    return texto.slice(0, maximo).trim();
+  }
+
+  function formatoPrecioPromocion(precio) {
+    if (precio == null || precio === '' || isNaN(Number(precio))) return '';
+    return '$' + Number(precio).toFixed(2);
+  }
+
+  function descripcionDesdeProducto(producto) {
+    const marca = String(producto && producto.marca || '').trim();
+    if (marca) return recortarTextoPromocion(marca, 180);
+    return recortarTextoPromocion(producto && producto.descripcion, 180);
+  }
+
+  function promocionDesdeProducto(producto) {
+    return {
+      producto_id: leerProductoIdPromocion(producto && producto.id),
+      titulo: recortarTextoPromocion(producto && producto.nombre, 80),
+      badge: 'Oferta',
+      precio: formatoPrecioPromocion(producto && producto.precio_detal),
+      descripcion: descripcionDesdeProducto(producto),
+      imagen_url: String(producto && producto.imagen_url || '').trim(),
+      enlace: ''
+    };
+  }
+
+  function productoIdDelSlot(slot) {
+    return leerProductoIdPromocion(slot.querySelector('.promo-producto-id-input').value);
+  }
+
+  function actualizarVinculoPromocion(slot) {
+    const productoId = productoIdDelSlot(slot);
+    const vinculado = slot.querySelector('.promo-vinculo');
+    const sinVinculo = slot.querySelector('.promo-sin-vinculo');
+    const ayuda = slot.querySelector('.promo-ayuda');
+    if (productoId) {
+      slot.querySelector('.promo-vinculo-badge').textContent = 'Vinculado al inventario (#' + productoId + ')';
+      vinculado.hidden = false;
+      sinVinculo.hidden = true;
+      ayuda.textContent = 'Si lo dejas vacío, la tienda abre el producto vinculado. También puedes usar #mayor, #categoria/Labios o un enlace.';
+    } else {
+      vinculado.hidden = true;
+      sinVinculo.hidden = false;
+      ayuda.textContent = 'Ej. #mayor, #categoria/Labios o déjalo vacío para abrir WhatsApp';
+    }
+  }
+
+  function asignarProductoIdPromocion(slot, productoId) {
+    slot.querySelector('.promo-producto-id-input').value = productoId ? String(productoId) : '';
+    actualizarVinculoPromocion(slot);
   }
 
   function crearSlotPromocion(item) {
@@ -2476,6 +2621,15 @@
           '<button type="button" class="promo-mover-btn promo-bajar-btn">Bajar</button>' +
           '<button type="button" class="quitar-promo-btn">Quitar</button>' +
         '</div>' +
+      '</div>' +
+      '<input type="hidden" class="promo-producto-id-input" value="" />' +
+      '<div class="promo-vinculo" hidden>' +
+        '<span class="promo-vinculo-badge"></span>' +
+        '<button type="button" class="promo-cambiar-vinculo-btn">Cambiar</button>' +
+        '<button type="button" class="promo-desvincular-btn">Desvincular</button>' +
+      '</div>' +
+      '<div class="promo-sin-vinculo">' +
+        '<button type="button" class="promo-vincular-btn">Vincular al inventario</button>' +
       '</div>' +
       '<label>Título</label>' +
       '<input type="text" class="promo-titulo-input" maxlength="80" placeholder="Ej: Combo labiales" />' +
@@ -2504,6 +2658,7 @@
     slot.querySelector('.promo-descripcion-input').value = data.descripcion;
     slot.querySelector('.promo-imagen-input').value = data.imagen_url;
     slot.querySelector('.promo-enlace-input').value = data.enlace;
+    asignarProductoIdPromocion(slot, data.producto_id);
     actualizarMiniaturaPromocion(slot);
 
     slot.querySelector('.promo-imagen-input').addEventListener('input', function () {
@@ -2522,6 +2677,7 @@
     });
 
     slot.querySelector('.quitar-promo-btn').addEventListener('click', function () {
+      if (promocionesPickerSlot === slot) cerrarPickerInventarioPromociones();
       slot.remove();
       actualizarEstadoListaPromociones();
       showPromocionesStatus('', '');
@@ -2539,10 +2695,26 @@
       actualizarEstadoListaPromociones();
     });
 
+    slot.querySelector('.promo-vincular-btn').addEventListener('click', function () {
+      if (promocionesOcupadas()) return;
+      abrirPickerInventarioPromociones(slot);
+    });
+    slot.querySelector('.promo-cambiar-vinculo-btn').addEventListener('click', function () {
+      if (promocionesOcupadas()) return;
+      abrirPickerInventarioPromociones(slot);
+    });
+    slot.querySelector('.promo-desvincular-btn').addEventListener('click', function () {
+      if (promocionesOcupadas()) return;
+      asignarProductoIdPromocion(slot, null);
+      if (promocionesPickerSlot === slot) cerrarPickerInventarioPromociones();
+      showPromocionesStatus('Promoción desvinculada. Los datos se mantienen.', 'ok');
+    });
+
     return slot;
   }
 
   function renderPromocionesTienda(items) {
+    cerrarPickerInventarioPromociones();
     promocionesListEl.innerHTML = '';
     (items || []).slice(0, PROMOCIONES_MAX).forEach(function (item) {
       promocionesListEl.appendChild(crearSlotPromocion(item));
@@ -2561,6 +2733,7 @@
       const descripcion = slots[i].querySelector('.promo-descripcion-input').value.trim();
       const imagenUrl = slots[i].querySelector('.promo-imagen-input').value.trim();
       const enlace = slots[i].querySelector('.promo-enlace-input').value.trim();
+      const productoId = productoIdDelSlot(slots[i]);
 
       if (!titulo) {
         return { error: 'Escribe el título de la promoción ' + (i + 1) + ' o quita esa fila.' };
@@ -2572,14 +2745,16 @@
         return { error: 'El enlace de la promoción ' + (i + 1) + ' no es válido. Usa #mayor, #categoria/Labios, un enlace http o https, o déjalo vacío.' };
       }
 
-      items.push({
+      const item = {
         titulo: titulo,
         badge: badge,
         precio: precio,
         descripcion: descripcion,
         imagen_url: imagenUrl,
         enlace: enlace
-      });
+      };
+      if (productoId) item.producto_id = productoId;
+      items.push(item);
     }
 
     if (items.length > PROMOCIONES_MAX) {
@@ -2704,6 +2879,204 @@
     }
   }
 
+  function textoBusquedaProducto(producto) {
+    return [
+      producto.nombre,
+      producto.marca,
+      producto.categoria,
+      producto.codigo_barra
+    ].map(function (valor) {
+      return String(valor || '').toLowerCase();
+    }).join(' ');
+  }
+
+  function productoCoincideBusquedaPromocion(producto, termino) {
+    return textoBusquedaProducto(producto).indexOf(termino) !== -1;
+  }
+
+  async function cargarProductosInventarioPromociones() {
+    if (promocionesInventarioCache) return promocionesInventarioCache;
+    if (promocionesInventarioCargando) return promocionesInventarioCargando;
+
+    promocionesInventarioCargando = (async function () {
+      const pageSize = 1000;
+      let from = 0;
+      const all = [];
+
+      while (true) {
+        const { data, error } = await supabaseClient
+          .from('productos')
+          .select('id, nombre, marca, categoria, precio_detal, imagen_url, codigo_barra, activo, descripcion')
+          .order('nombre')
+          .range(from, from + pageSize - 1);
+        if (error) throw error;
+        const rows = data || [];
+        all.push.apply(all, rows);
+        if (rows.length < pageSize) break;
+        from += pageSize;
+      }
+
+      promocionesInventarioCache = all;
+      return all;
+    })();
+
+    try {
+      return await promocionesInventarioCargando;
+    } finally {
+      promocionesInventarioCargando = null;
+    }
+  }
+
+  function cerrarPickerInventarioPromociones() {
+    promocionesPickerSlot = null;
+    promoInventarioPicker.hidden = true;
+    promoInventarioBuscar.value = '';
+    promoInventarioResultados.innerHTML = '<div class="empty-msg">Escribe para buscar un producto del inventario.</div>';
+  }
+
+  function abrirPickerInventarioPromociones(slot) {
+    const count = promocionesListEl.querySelectorAll('.promo-slot').length;
+    if (!slot && count >= PROMOCIONES_MAX) {
+      showPromocionesStatus('Puedes agregar hasta 6 promociones.', 'error');
+      return;
+    }
+
+    promocionesPickerSlot = slot || null;
+    promoInventarioPicker.hidden = false;
+    promoInventarioPickerTitulo.textContent = slot
+      ? 'Vincular promoción al inventario'
+      : 'Agregar desde inventario';
+    promoInventarioBuscar.value = '';
+    promoInventarioResultados.innerHTML = '<div class="empty-msg">Cargando el inventario...</div>';
+    showPromocionesStatus('', '');
+    promoInventarioBuscar.focus();
+
+    cargarProductosInventarioPromociones().then(function () {
+      if (promoInventarioPicker.hidden) return;
+      promoInventarioResultados.innerHTML = '<div class="empty-msg">Escribe para buscar un producto del inventario.</div>';
+    }).catch(function (err) {
+      promoInventarioResultados.innerHTML = '<div class="empty-msg">Error cargando el inventario: ' + escapeHtml(err.message) + '</div>';
+    });
+  }
+
+  function renderResultadosInventarioPromociones(productos) {
+    const modoVinculo = !!promocionesPickerSlot;
+    promoInventarioResultados.innerHTML = '';
+
+    if (!productos.length) {
+      promoInventarioResultados.innerHTML = '<div class="empty-msg">No hay productos que coincidan con esa búsqueda.</div>';
+      return;
+    }
+
+    productos.forEach(function (producto) {
+      const item = document.createElement('div');
+      item.className = 'promo-inventario-item';
+      const imagen = String(producto.imagen_url || '').trim();
+      const thumb = imagen && esUrlHttp(imagen)
+        ? '<img class="promo-inventario-thumb" src="' + escapeHtml(imagen) + '" alt="" />'
+        : '<div class="promo-inventario-thumb-vacia" aria-hidden="true"></div>';
+      const marca = String(producto.marca || '').trim() || 'Sin marca';
+      const precio = formatoPrecioPromocion(producto.precio_detal) || 'Sin precio';
+      const inactivo = producto.activo === false ? ' · Inactivo' : '';
+
+      item.innerHTML =
+        thumb +
+        '<div class="promo-inventario-info">' +
+          '<div class="promo-inventario-nombre">' + escapeHtml(producto.nombre || 'Producto') + '</div>' +
+          '<div class="promo-inventario-meta">' + escapeHtml(marca) + ' · ' + escapeHtml(precio) + escapeHtml(inactivo) + '</div>' +
+        '</div>' +
+        '<button type="button" class="promo-inventario-agregar-btn">' + (modoVinculo ? 'Vincular' : 'Agregar') + '</button>';
+
+      item.querySelector('.promo-inventario-agregar-btn').addEventListener('click', function () {
+        if (promocionesOcupadas()) return;
+        if (promocionesPickerSlot) {
+          vincularProductoAPromocion(promocionesPickerSlot, producto);
+        } else {
+          agregarPromocionDesdeInventario(producto);
+        }
+      });
+
+      promoInventarioResultados.appendChild(item);
+    });
+
+    actualizarEstadoListaPromociones();
+  }
+
+  async function buscarProductosInventarioPromociones() {
+    const termino = promoInventarioBuscar.value.trim().toLowerCase();
+    if (!termino) {
+      promoInventarioResultados.innerHTML = '<div class="empty-msg">Escribe para buscar un producto del inventario.</div>';
+      return;
+    }
+
+    promoInventarioResultados.innerHTML = '<div class="empty-msg">Buscando...</div>';
+    try {
+      const productos = await cargarProductosInventarioPromociones();
+      if (promoInventarioBuscar.value.trim().toLowerCase() !== termino) return;
+      const coincidencias = productos.filter(function (producto) {
+        return productoCoincideBusquedaPromocion(producto, termino);
+      }).slice(0, 12);
+      renderResultadosInventarioPromociones(coincidencias);
+    } catch (err) {
+      promoInventarioResultados.innerHTML = '<div class="empty-msg">Error buscando: ' + escapeHtml(err.message) + '</div>';
+    }
+  }
+
+  function rellenarCamposVaciosPromocion(slot, data) {
+    const tituloInput = slot.querySelector('.promo-titulo-input');
+    const badgeInput = slot.querySelector('.promo-badge-input');
+    const precioInput = slot.querySelector('.promo-precio-input');
+    const descripcionInput = slot.querySelector('.promo-descripcion-input');
+    const imagenInput = slot.querySelector('.promo-imagen-input');
+
+    if (!tituloInput.value.trim() && data.titulo) tituloInput.value = data.titulo;
+    if (!badgeInput.value.trim() && data.badge) badgeInput.value = data.badge;
+    if (!precioInput.value.trim() && data.precio) precioInput.value = data.precio;
+    if (!descripcionInput.value.trim() && data.descripcion) descripcionInput.value = data.descripcion;
+    if (!imagenInput.value.trim() && data.imagen_url) {
+      imagenInput.value = data.imagen_url;
+      actualizarMiniaturaPromocion(slot);
+    }
+  }
+
+  function agregarPromocionDesdeInventario(producto) {
+    const count = promocionesListEl.querySelectorAll('.promo-slot').length;
+    if (count >= PROMOCIONES_MAX) {
+      showPromocionesStatus('Puedes agregar hasta 6 promociones.', 'error');
+      return;
+    }
+
+    const data = promocionDesdeProducto(producto);
+    if (!data.producto_id || !data.titulo) {
+      showPromocionesStatus('Ese producto no se puede agregar a promociones.', 'error');
+      return;
+    }
+
+    const slot = crearSlotPromocion(data);
+    promocionesListEl.appendChild(slot);
+    actualizarEstadoListaPromociones();
+    showPromocionesStatus('Producto agregado. Puedes editar la promoción y luego guardar.', 'ok');
+    slot.querySelector('.promo-precio-input').focus();
+
+    if (promocionesListEl.querySelectorAll('.promo-slot').length >= PROMOCIONES_MAX) {
+      cerrarPickerInventarioPromociones();
+    }
+  }
+
+  function vincularProductoAPromocion(slot, producto) {
+    const data = promocionDesdeProducto(producto);
+    if (!data.producto_id) {
+      showPromocionesStatus('Ese producto no se puede vincular.', 'error');
+      return;
+    }
+
+    asignarProductoIdPromocion(slot, data.producto_id);
+    rellenarCamposVaciosPromocion(slot, data);
+    cerrarPickerInventarioPromociones();
+    actualizarEstadoListaPromociones();
+    showPromocionesStatus('Promoción vinculada al inventario (#' + data.producto_id + '). Recuerda guardar.', 'ok');
+  }
+
   promocionesActivasToggle.addEventListener('change', function () {
     actualizarPillPromociones();
     showPromocionesStatus('', '');
@@ -2720,6 +3093,20 @@
     actualizarEstadoListaPromociones();
     showPromocionesStatus('', '');
     slot.querySelector('.promo-titulo-input').focus();
+  });
+
+  agregarPromocionInventarioBtn.addEventListener('click', function () {
+    if (promocionesOcupadas()) return;
+    abrirPickerInventarioPromociones(null);
+  });
+
+  promoInventarioCerrarBtn.addEventListener('click', function () {
+    cerrarPickerInventarioPromociones();
+  });
+
+  promoInventarioBuscar.addEventListener('input', function () {
+    clearTimeout(promocionesBusquedaTimer);
+    promocionesBusquedaTimer = setTimeout(buscarProductosInventarioPromociones, 200);
   });
 
   guardarPromocionesBtn.addEventListener('click', function () {
