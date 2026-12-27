@@ -881,7 +881,7 @@
 
       <div class="promos-card" id="promocionesTiendaCard">
         <h2>Promociones de la tienda pública</h2>
-        <p class="sub" style="margin:0 0 4px;">Arma hasta 6 ofertas o combos para la página de inicio. Puedes crearlas a mano o agregarlas desde el inventario. Activa el interruptor cuando quieras que la sección se vea en la tienda.</p>
+        <p class="sub" style="margin:0 0 4px;">Arma hasta 6 ofertas o combos para la página de inicio. Puedes crearlas a mano o agregarlas desde el inventario. El interruptor guarda al momento si la sección se ve en la tienda. El resto se guarda con Guardar promociones.</p>
         <div class="promos-toggle-row">
           <label class="promos-switch" for="promocionesActivasToggle">
             <input type="checkbox" id="promocionesActivasToggle" />
@@ -2584,6 +2584,8 @@
   const promoInventarioBuscar = document.getElementById('promoInventarioBuscar');
   const promoInventarioResultados = document.getElementById('promoInventarioResultados');
   let promocionesGuardando = false;
+  let promocionesActivasGuardando = false;
+  let promocionesActivasGuardadas = false;
   let promocionesSubiendo = 0;
   let promocionesInventarioCache = null;
   let promocionesInventarioCargando = null;
@@ -2602,7 +2604,7 @@
   }
 
   function promocionesOcupadas() {
-    return promocionesGuardando || promocionesSubiendo > 0;
+    return promocionesGuardando || promocionesActivasGuardando || promocionesSubiendo > 0;
   }
 
   function actualizarEstadoListaPromociones() {
@@ -2613,7 +2615,8 @@
     agregarPromocionBtn.disabled = count >= PROMOCIONES_MAX || ocupado;
     agregarPromocionInventarioBtn.disabled = count >= PROMOCIONES_MAX || ocupado;
     guardarPromocionesBtn.disabled = ocupado;
-    promocionesActivasToggle.disabled = ocupado;
+    // Keep the visibility switch usable while its own save is in flight so rapid toggles can queue.
+    promocionesActivasToggle.disabled = promocionesGuardando || promocionesSubiendo > 0;
     promocionesTituloInput.disabled = ocupado;
     promocionesSubtituloInput.disabled = ocupado;
     promoInventarioBuscar.disabled = ocupado;
@@ -2967,6 +2970,7 @@
       if (error) throw error;
 
       promocionesActivasToggle.checked = !!(data && data.promociones_activas);
+      promocionesActivasGuardadas = promocionesActivasToggle.checked;
       promocionesTituloInput.value = (data && data.promociones_titulo) || PROMOCIONES_TITULO_DEFAULT;
       promocionesSubtituloInput.value = (data && data.promociones_subtitulo) || PROMOCIONES_SUBTITULO_DEFAULT;
       actualizarPillPromociones();
@@ -2976,6 +2980,7 @@
       showPromocionesStatus('', '');
     } catch (err) {
       promocionesActivasToggle.checked = false;
+      promocionesActivasGuardadas = false;
       promocionesTituloInput.value = PROMOCIONES_TITULO_DEFAULT;
       promocionesSubtituloInput.value = PROMOCIONES_SUBTITULO_DEFAULT;
       actualizarPillPromociones();
@@ -3020,6 +3025,7 @@
       }
 
       promocionesActivasToggle.checked = !!data.promociones_activas;
+      promocionesActivasGuardadas = promocionesActivasToggle.checked;
       promocionesTituloInput.value = data.promociones_titulo || PROMOCIONES_TITULO_DEFAULT;
       promocionesSubtituloInput.value = data.promociones_subtitulo || PROMOCIONES_SUBTITULO_DEFAULT;
       actualizarPillPromociones();
@@ -3236,9 +3242,73 @@
     showPromocionesStatus('Promoción vinculada al inventario (#' + data.producto_id + '). Recuerda guardar.', 'ok');
   }
 
-  promocionesActivasToggle.addEventListener('change', function () {
+  // Persist only the storefront visibility flag. Leave unsaved title, subtitle, and promo edits untouched.
+  async function guardarPromocionesActivas() {
     actualizarPillPromociones();
-    showPromocionesStatus('', '');
+    if (promocionesGuardando || promocionesSubiendo > 0) return;
+    // An in-flight save will persist the latest switch value when it finishes.
+    if (promocionesActivasGuardando) return;
+
+    promocionesActivasGuardando = true;
+    actualizarEstadoListaPromociones();
+
+    try {
+      while (true) {
+        const desired = !!promocionesActivasToggle.checked;
+        if (desired === promocionesActivasGuardadas) {
+          actualizarPillPromociones();
+          break;
+        }
+
+        showPromocionesStatus('Guardando la visibilidad de las promociones...', '');
+
+        const { data, error } = await supabaseClient
+          .from('config_tienda')
+          .update({
+            promociones_activas: desired,
+            updated_at: new Date().toISOString()
+          })
+          .eq('id', 1)
+          .select('promociones_activas')
+          .single();
+        if (error) throw error;
+        if (!data || !!data.promociones_activas !== desired) {
+          throw new Error('No se pudo confirmar la visibilidad de las promociones.');
+        }
+
+        promocionesActivasGuardadas = !!data.promociones_activas;
+
+        // If the switch moved while this request was in flight, save the latest value next.
+        if (!!promocionesActivasToggle.checked !== promocionesActivasGuardadas) {
+          actualizarPillPromociones();
+          continue;
+        }
+
+        actualizarPillPromociones();
+        if (promocionesActivasGuardadas) {
+          showPromocionesStatus('Las promociones ya se muestran en la tienda pública.', 'ok');
+        } else {
+          showPromocionesStatus('Las promociones quedaron ocultas en la tienda pública.', 'ok');
+        }
+        break;
+      }
+    } catch (err) {
+      promocionesActivasToggle.checked = promocionesActivasGuardadas;
+      actualizarPillPromociones();
+      showPromocionesStatus('Error guardando la visibilidad de las promociones: ' + err.message, 'error');
+    } finally {
+      promocionesActivasGuardando = false;
+      actualizarEstadoListaPromociones();
+      // Catch a toggle that landed after the last confirmation and before this save unlocked.
+      if (!!promocionesActivasToggle.checked !== promocionesActivasGuardadas
+          && !promocionesGuardando && promocionesSubiendo === 0) {
+        guardarPromocionesActivas();
+      }
+    }
+  }
+
+  promocionesActivasToggle.addEventListener('change', function () {
+    guardarPromocionesActivas();
   });
 
   agregarPromocionBtn.addEventListener('click', function () {
